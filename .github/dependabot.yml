@@ -17,3 +17,19 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  # The docs toolchain: MkDocs NG, the Sumi theme and pymdown-extensions,
+  # pinned in docs/requirements.txt. The Deploy workflow builds the site with
+  # `mkdocs build --strict` on the pull request, so a release that breaks the
+  # build shows up there before it reaches the live site.
+  - package-ecosystem: pip
+    directory: /docs
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      docs:
+        patterns:
+          - "*"
