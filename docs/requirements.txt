@@ -2,6 +2,6 @@
 # upstream MkDocs 2.0 announced it would remove the plugin system this site
 # depends on, and Sumi, its documentation theme. Sumi brings its own blog,
 # search palette and fonts, so nothing else is needed.
-mkdocs-ng==1.11.0
+mkdocs-ng==1.11.3
 mkdocs-sumi==0.4.3
-pymdown-extensions==12.3
+pymdown-extensions==13.1.2
