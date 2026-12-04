@@ -229,6 +229,12 @@ $ gh pr view 42 --json body -q .body | commit-check --ai-attribution-only --form
 ["Devin"]
 ```
 
+`--pr-body` reads the description the same way and runs every rule a
+description can meet: the AI rules, and the
+[AI declaration](#requiring-the-templates-ai-declaration),
+[issue reference and length](#requiring-an-issue-and-a-real-description)
+when `[pull_request]` turns them on.
+
 ### Requiring the template's AI declaration
 
 Many pull request templates ask the author to tick one of two boxes, such as
@@ -264,6 +270,43 @@ It works on its own: `ai_attribution` can stay at `"ignore"`. In the
 `[pull_request]`. The App checks the description again whenever it is
 edited; the Action does too once its workflow lists `edited` under
 `pull_request` `types`.
+
+### Requiring an issue and a real description
+
+Two more checks catch a pull request nobody prepared: no issue behind it, or
+the template sent back untouched. Both are off until you set them:
+
+```toml title="cchk.toml"
+[pull_request]
+require_issue_reference = true   # CC502
+description_min_length = 50      # CC503
+```
+
+```console
+$ gh pr view 42 --json body -q .body | commit-check --pr-body
+✖ Rejected by Commit Check · 2 checks failed
+
+✖ CC502 issue-reference failed: (none)
+  The pull request description does not reference an issue
+  Suggest: Name the issue this change is for, e.g. "Fixes #123"
+  Docs:    https://commit-check.com/rules/#cc502
+
+✖ CC503 description-min-length failed: (none)
+  The pull request description is too short: 0 of at least 50 characters
+  Suggest: Say what the change does and why
+  Docs:    https://commit-check.com/rules/#cc503
+```
+
+[CC502](../rules.md#cc502) accepts `#123`, `GH-123`, `owner/repo#123` and
+links to GitHub, GitLab, Bitbucket Cloud and Jira issues; set
+`issue_reference_pattern` for anything else. [CC503](../rules.md#cc503)
+counts only the author's own words, so comments, headings and checkboxes from
+the template do not add up to a description. References and words inside HTML
+comments do not count for either. List bots in `commit.ignore_authors`, since
+a Dependabot pull request names no issue.
+
+`commit-check-ci` runs both on [GitLab and Bitbucket](other-ci.md#merge-request-title-and-description)
+as soon as they are set.
 
 ### Asking for disclosure instead
 
@@ -320,6 +363,32 @@ a commit in the kernel's `Assisted-by:` format passes all three:
 ```bash
 printf 'feat: add caching layer\n\nAssisted-by: LLM coccinelle sparse\nSigned-off-by: Jane Dev <jane@example.com>' | commit-check -m
 ```
+
+### Asking every commit to answer
+
+`"disclose"` only asks commits that show AI assistance. A project that wants a
+yes or no on every commit, for a report or an audit, sets `"require"`:
+
+```toml title="cchk.toml"
+[commit]
+ai_attribution = "require"
+ignore_authors = ["dependabot[bot]", "renovate[bot]"]
+```
+
+Every commit then carries `Assisted-by: <tool>`, or `Assisted-by: none` when
+no AI tool helped; merge, revert and fixup commits are not asked. It runs the
+same three rules as `"disclose"`, and [CC014](../rules.md#cc014) also fails a
+commit that says nothing:
+
+```text
+✖ CC014 ai-disclosure failed: fix: handle empty input
+  No AI disclosure: every commit must say whether an AI tool helped, with Assisted-by or Generated-by
+  Suggest: Add "Assisted-by: <tool>", or "Assisted-by: none" when no AI tool helped (set by ai_attribution = "require" in the [commit] config)
+  Docs:    https://commit-check.com/rules/#cc014
+```
+
+`Assisted-by: none` on a commit that does show an AI tool fails too. Bots
+write no disclosure, so list them in `ignore_authors`.
 
 ### Choosing the format
 
