@@ -49,6 +49,12 @@ page that documents it.
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
 
+## v2.26.1 (2026-12-04) { #v2261 }
+
+### Fixed
+
+* `--ai-attribution ignore` leaves the AI declaration out of a description check with the other AI rules, so `commit-check-ci` without `pr-body-ai-attribution` no longer fails a description for want of declaration boxes. ([CC501](rules.md#cc501), [#755](https://github.com/commit-check/commit-check/pull/755))
+
 ## v2.26.0 (2026-12-04) { #v2260 }
 
 ### Added
