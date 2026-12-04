@@ -56,7 +56,7 @@ page that documents it.
 * `--pr-body` checks a pull request description against every rule a description can meet. ([Checking a pull request description](guides/policies.md#checking-a-pull-request-description), [#750](https://github.com/commit-check/commit-check/pull/750))
 * `require_issue_reference` fails a pull request description that names no issue. ([CC502](rules.md#cc502), [#750](https://github.com/commit-check/commit-check/pull/750))
 * `description_min_length` fails a pull request description with too few of the author's own words. ([CC503](rules.md#cc503), [#751](https://github.com/commit-check/commit-check/pull/751))
-* `ai_attribution = "require"` asks every commit for `Assisted-by: <tool>` or `Assisted-by: none`; list Dependabot and Renovate in `ignore_authors`. ([CC014](rules.md#cc014), [#749](https://github.com/commit-check/commit-check/pull/749))
+* `ai_attribution = "require"` asks every commit, except merges, reverts and fixups, for `Assisted-by: <tool>` or `Assisted-by: none`; list Dependabot and Renovate in `ignore_authors`. ([CC014](rules.md#cc014), [#749](https://github.com/commit-check/commit-check/pull/749))
 
 ## v2.25.0 (2026-11-27) { #v2250 }
 

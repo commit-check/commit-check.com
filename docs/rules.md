@@ -1423,7 +1423,8 @@ runs under `--pr-body` when that option is above `0`.
 
 What the template brings does not count: HTML comments, headings, task-list
 lines (`- [ ]`, `- [x]`), rules (`---`) and empty bullets. Code does count. A
-template left as it came therefore has `0` characters and fails.
+template made only of those counts `0` when it is sent back untouched, and
+fails.
 
 Authors in `commit.ignore_authors` are skipped.
 
