@@ -170,10 +170,17 @@ In a job written by hand they are `--pr-title` and `--pr-body-ai-attribution`.
   `ai_attribution` policy, and, when `[pull_request] ai_declaration_checkboxes`
   is set, that it ticks exactly one AI declaration box (CC501). GitLab task
   lists (`- [x]`, `* [x]`, `1. [x]`) are read like GitHub's.
+- The description is also checked, with no input, as soon as `cchk.toml`
+  sets `[pull_request] require_issue_reference` (CC502) or
+  `description_min_length` (CC503); see
+  [Requiring an issue and a real description](policies.md#requiring-an-issue-and-a-real-description).
+  `#123` and links to GitLab issues and work items count as references.
 - GitLab passes a job only the first 2700 characters of a description, so
   only that part is checked, and the job says so when it happens. Put the AI
   declaration boxes near the top of the merge request template, so a long
-  description does not cut them off. To fail a description that was cut
+  description does not cut them off. When the part GitLab passed does not
+  name an issue or is too short, CC502 and CC503 are left undecided rather
+  than failed, since the rest may meet them. To fail a description that was cut
   rather than check part of it, give the job a `before_script`. A job of the
   same name in your `.gitlab-ci.yml` is merged with the component's:
 
@@ -197,7 +204,7 @@ pipelines:
           clone:
             depth: full
           script:
-            - pipe: commit-check/commit-check:2.25.0
+            - pipe: commit-check/commit-check:2.26.0
 ```
 
 The pipe runs `commit-check-ci` from the commit-check release of the same
@@ -229,7 +236,7 @@ Each check is a variable, with the same defaults as the
 | `PR_BODY_AI_ATTRIBUTION` | `false` | The description, against the AI attribution rules. |
 
 ```yaml
-            - pipe: commit-check/commit-check:2.25.0
+            - pipe: commit-check/commit-check:2.26.0
               variables:
                 AUTHOR_EMAIL: 'true'
                 BRANCH: 'false'
@@ -271,7 +278,7 @@ with the **Pull requests: Read** scope, store it as a secured repository
 variable named `BITBUCKET_ACCESS_TOKEN`, and switch the two checks on:
 
 ```yaml
-            - pipe: commit-check/commit-check:2.25.0
+            - pipe: commit-check/commit-check:2.26.0
               variables:
                 PR_TITLE: 'true'
                 PR_BODY_AI_ATTRIBUTION: 'true'
@@ -281,6 +288,10 @@ variable named `BITBUCKET_ACCESS_TOKEN`, and switch the two checks on:
 In a step written by hand they are `commit-check-ci --pr-title
 --pr-body-ai-attribution`, and the variable reaches the command without
 being named.
+
+Once `cchk.toml` sets `[pull_request] require_issue_reference` (CC502) or
+`description_min_length` (CC503), the description is checked without
+`PR_BODY_AI_ATTRIBUTION`, so the step needs the token for them too.
 
 Without the token, or with one Bitbucket refuses, the two checks fail
 and say why: a title that could not be read is never checked as empty text.

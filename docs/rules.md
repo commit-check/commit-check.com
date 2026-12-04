@@ -158,6 +158,21 @@ Run with `-t` / `--tag`.
 
 </div>
 
+### Pull request rules (`CC5xx`) { #pr-rules }
+
+Run with `--pr-body`, on a pull or merge request description piped on stdin.
+Each is off until its `[pull_request]` option is set.
+
+<div class="rules-index" markdown>
+
+| Code | Name | Message | Check | Default |
+|---|---|---|---|---|
+| [CC501](#cc501) | `ai-declaration` | The pull request description does not say whether AI tools were used | `--pr-body` | ⚪ Off |
+| [CC502](#cc502) | `issue-reference` | The pull request description does not reference an issue | `--pr-body` | ⚪ Off |
+| [CC503](#cc503) | `description-min-length` | The pull request description is too short | `--pr-body` | ⚪ Off |
+
+</div>
+
 ### Agent config rules (`CC6xx`) { #agent-rules }
 
 Run with `-f` / `--files`, once `[agent] enabled = true` is set. Unlike the
@@ -664,7 +679,7 @@ mechanically rather than relitigated in every review.
 **Options**
 
 * `commit.ai_attribution` — `"forbid"` enables this rule. `"ignore"` (the
-  default) disables it; `"disclose"` replaces it with
+  default) disables it; `"disclose"` and `"require"` replace it with
   [CC014](#cc014)–[CC016](#cc016).
 
 ### ai-disclosure (CC014) { #cc014 }
@@ -679,6 +694,11 @@ all count as signs; none of them counts as the disclosure.
 
 A trailer that is there but says nothing — no value, or a value that does not
 match `ai_disclosure_pattern` — fails too.
+
+Under `ai_attribution = "require"` every commit has to answer, with or without
+signs of AI: `Assisted-by: <tool>`, or `Assisted-by: none` when no AI tool
+helped. Merge, revert and fixup commits are not asked. `Assisted-by: none` on
+a commit that does show AI assistance fails.
 
 **Why is this bad?**
 
@@ -704,9 +724,20 @@ commits that look much the same.
 The suggestion keeps the name the tool gave itself, and `--format json`
 carries the whole corrected message in `fix`.
 
+Under `"require"`, a commit that says nothing:
+
+```text
+✖ CC014 ai-disclosure failed: fix: handle empty input
+  No AI disclosure: every commit must say whether an AI tool helped, with Assisted-by or Generated-by
+  Suggest: Add "Assisted-by: <tool>", or "Assisted-by: none" when no AI tool helped (set by ai_attribution = "require" in the [commit] config)
+```
+
 **Options**
 
-* `commit.ai_attribution` — set to `"disclose"` to enable this rule.
+* `commit.ai_attribution` — set to `"disclose"` to enable this rule, or to
+  `"require"` to ask every commit for a disclosure. Under `"require"`, add
+  Dependabot and Renovate to `commit.ignore_authors`, since their commits
+  carry no disclosure.
 * `commit.ai_disclosure_trailers` — the trailers that count as a disclosure.
   The first one is what a correction is written with.
 * `commit.ai_disclosure_pattern` — a regex the disclosure's value must match,
@@ -716,7 +747,7 @@ carries the whole corrected message in `fix`.
 
 **What it does**
 
-Under `ai_attribution = "disclose"`, rejects a commit that credits an AI tool
+Under `ai_attribution = "disclose"` or `"require"`, rejects a commit that credits an AI tool
 as a person: a `Co-authored-by:` or `Co-developed-by:` trailer naming a
 recognised tool.
 
@@ -739,7 +770,7 @@ and authorship are different claims.
 
 **Options**
 
-* `commit.ai_attribution` — set to `"disclose"` to enable this rule.
+* `commit.ai_attribution` — set to `"disclose"` or `"require"` to enable this rule.
 * `commit.ai_disclosure_trailers` — listing `Co-authored-by` here says the
   project accepts the tool as a co-author, and this rule then passes.
 
@@ -747,7 +778,7 @@ and authorship are different claims.
 
 **What it does**
 
-Under `ai_attribution = "disclose"`, rejects a commit whose `Signed-off-by:`
+Under `ai_attribution = "disclose"` or `"require"`, rejects a commit whose `Signed-off-by:`
 trailer names an AI tool.
 
 **Why is this bad?**
@@ -769,14 +800,14 @@ off by accepting it as a disclosure.
 
 **Options**
 
-* `commit.ai_attribution` — set to `"disclose"` to enable this rule.
+* `commit.ai_attribution` — set to `"disclose"` or `"require"` to enable this rule.
 
 ### ai-author (CC017) { #cc017 }
 
 **What it does**
 
-Under `ai_attribution = "forbid"` or `"disclose"`, rejects a commit whose
-author is an AI tool: `claude[bot]`, `copilot-swe-agent[bot]`,
+Under `ai_attribution = "forbid"`, `"disclose"` or `"require"`, rejects a commit
+whose author is an AI tool: `claude[bot]`, `copilot-swe-agent[bot]`,
 `google-labs-jules[bot]`, `devin-ai-integration[bot]`, OpenHands, a name
 ending in `(aider)`, or any name at a tool's own address such as
 `noreply@anthropic.com`. The author is read the same way as a
@@ -813,8 +844,8 @@ tool set them. All four outrank `user.name` and `user.email`.
 
 **Options**
 
-* `commit.ai_attribution` — set to `"forbid"` or `"disclose"` to enable this
-  rule.
+* `commit.ai_attribution` — set to `"forbid"`, `"disclose"` or `"require"` to
+  enable this rule.
 * `commit.ignore_authors` — authors listed here are skipped, for a bot you
   trust to commit on its own.
 * Top-level `warn = ["ai_author"]` reports the rule without failing the run.
@@ -1256,8 +1287,9 @@ git tag v1.2.3-rc.1
 
 Checks that a pull request description answers the AI question its template
 asks, often under an "AI disclosure" heading: exactly one of the boxes listed in
-`pull_request.ai_declaration_checkboxes` is ticked. It runs only under `--ai-attribution-only`, the mode that reads a
-pull request description, and only when that option is set.
+`pull_request.ai_declaration_checkboxes` is ticked. It runs only under `--pr-body`
+or `--ai-attribution-only`, the modes that read a pull request description, and
+only when that option is set.
 
 A box is a task-list item (`- [ ]`, `* [x]`, `1. [X]`) whose text starts with
 one of the options, compared without case, emphasis or extra spaces, on whole
@@ -1319,6 +1351,128 @@ Use instead:
   [Action](guides/github-actions.md) runs it with `pr-body-ai-attribution: true`
   and the [GitHub App](guides/github-app.md) with
   `[pull_request] body_ai_attribution = true`.
+
+### issue-reference (CC502) { #cc502 }
+
+**What it does**
+
+Checks that a pull request description names the issue it is for. It runs
+under `--pr-body` when `pull_request.require_issue_reference` is `true`.
+
+By default any of these counts:
+
+* `#123`, `GH-123` or `owner/repo#123`
+* a link to an issue on GitHub, a GitLab issue or work item, or a Bitbucket
+  Cloud issue
+* a link to a Jira ticket (`.../browse/PROJ-123`)
+
+It reads only the text: `#123` passes whether or not issue 123 exists. A
+reference inside an HTML comment, a code block or a code span does not count,
+so the `Fixes #123` a template shows as an example is not an answer.
+
+Authors in `commit.ignore_authors` are skipped, so a bot's pull request does
+not need an issue.
+
+**Why is this bad?**
+
+A pull request with no issue has had no discussion before the code was
+written. Many projects ask contributors to open an issue first, and with
+coding agents opening pull requests in bulk, a link to an agreed issue is the
+cheapest sign that someone asked for the change. Projects check it today with
+scripts of their own.
+
+**Example**
+
+```toml title="cchk.toml"
+[pull_request]
+require_issue_reference = true
+```
+
+```console
+$ gh pr view 42 --json body -q .body | commit-check --pr-body
+✖ Rejected by Commit Check · 1 check failed
+
+✖ CC502 issue-reference failed: (none)
+  The pull request description does not reference an issue
+  Suggest: Name the issue this change is for, e.g. "Fixes #123"
+  Docs:    https://commit-check.com/rules/#cc502
+```
+
+Use instead:
+
+```markdown
+Drop the cache when the config changes.
+
+Fixes #412
+```
+
+**Options**
+
+* `pull_request.require_issue_reference` — `true` turns the rule on. Off by
+  default.
+* `pull_request.issue_reference_pattern` — a regex that replaces the forms
+  above, e.g. `"\\bPROJ-\\d+\\b"` for the Jira keys of one project.
+
+### description-min-length (CC503) { #cc503 }
+
+**What it does**
+
+Checks that a pull request description has at least
+`pull_request.description_min_length` characters of the author's own words. It
+runs under `--pr-body` when that option is above `0`.
+
+What the template brings does not count: HTML comments, headings, task-list
+lines (`- [ ]`, `- [x]`), rules (`---`) and empty bullets. Code does count. A
+template made only of those counts `0` when it is sent back untouched, and
+fails.
+
+Authors in `commit.ignore_authors` are skipped.
+
+**Why is this bad?**
+
+An empty description, or the template with nothing filled in, leaves the
+reviewer to work out from the diff what the change is for and why. It is also
+a common mark of a pull request nobody looked at before opening it.
+
+**Example**
+
+```toml title="cchk.toml"
+[pull_request]
+description_min_length = 50
+```
+
+```markdown
+## Summary
+
+<!-- What does this change do, and why? -->
+
+## Related issue
+
+<!-- Fixes #123 -->
+```
+
+```console
+$ gh pr view 42 --json body -q .body | commit-check --pr-body
+✖ Rejected by Commit Check · 1 check failed
+
+✖ CC503 description-min-length failed: (none)
+  The pull request description is too short: 0 of at least 50 characters
+  Suggest: Say what the change does and why
+  Docs:    https://commit-check.com/rules/#cc503
+```
+
+Use instead:
+
+```markdown
+## Summary
+
+Drop the cache when the config changes, so a new rule takes effect on the next run.
+```
+
+**Options**
+
+* `pull_request.description_min_length` — the fewest characters of the
+  author's own words. `0` (the default) turns the rule off.
 
 ## Agent config rules
 
