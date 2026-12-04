@@ -204,7 +204,7 @@ pipelines:
           clone:
             depth: full
           script:
-            - pipe: commit-check/commit-check:2.26.0
+            - pipe: commit-check/commit-check:2.26.1
 ```
 
 The pipe runs `commit-check-ci` from the commit-check release of the same
@@ -236,7 +236,7 @@ Each check is a variable, with the same defaults as the
 | `PR_BODY_AI_ATTRIBUTION` | `false` | The description, against the AI attribution rules. |
 
 ```yaml
-            - pipe: commit-check/commit-check:2.26.0
+            - pipe: commit-check/commit-check:2.26.1
               variables:
                 AUTHOR_EMAIL: 'true'
                 BRANCH: 'false'
@@ -278,7 +278,7 @@ with the **Pull requests: Read** scope, store it as a secured repository
 variable named `BITBUCKET_ACCESS_TOKEN`, and switch the two checks on:
 
 ```yaml
-            - pipe: commit-check/commit-check:2.26.0
+            - pipe: commit-check/commit-check:2.26.1
               variables:
                 PR_TITLE: 'true'
                 PR_BODY_AI_ATTRIBUTION: 'true'
