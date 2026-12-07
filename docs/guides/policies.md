@@ -305,8 +305,9 @@ the template do not add up to a description. References and words inside HTML
 comments do not count for either. List bots in `commit.ignore_authors`, since
 a Dependabot pull request names no issue.
 
-`commit-check-ci` runs both on [GitLab and Bitbucket](other-ci.md#merge-request-title-and-description)
-as soon as they are set.
+The [Action](github-actions.md) (since v2.27.0) and `commit-check-ci` on
+[GitLab and Bitbucket](other-ci.md#merge-request-title-and-description) run
+both as soon as they are set.
 
 ### Asking for disclosure instead
 
