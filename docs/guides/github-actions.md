@@ -69,8 +69,13 @@ has one needs no Action-specific configuration.
 | `dry-run` | `false` | Report failures as warnings and always exit `0` |
 | `config-source` | `head` | Where a pull request run reads `cchk.toml`: `head`, the checked-out files, or `base`, the base branch, so a pull request cannot loosen the rules it is checked against. See [below](#config-source). Since v2.25.0 |
 
+Since v2.27.0, once `cchk.toml` sets `[pull_request] require_issue_reference`
+([CC502](../rules.md#cc502)) or `description_min_length`
+([CC503](../rules.md#cc503)), every pull request run checks the description
+against them, with no input.
+
 `pull_request` does not fire when a title or description is edited. With
-`pr-title` or `pr-body-ai-attribution`, add
+`pr-title`, `pr-body-ai-attribution` or a description rule, add
 `types: [opened, synchronize, reopened, edited]` to re-check an edited pull
 request.
 
