@@ -75,7 +75,7 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 </ul>
 </figure>
 </div>
-<p class="cc-wrap cc-trust"><span>In the CI of</span><a href="https://github.com/apache">Apache</a><a href="https://github.com/freebsd">FreeBSD</a><a href="https://github.com/junit-team">JUnit</a><a href="https://github.com/TexasInstruments">Texas Instruments</a><a href="https://github.com/mila-iqia">Mila</a><a href="https://github.com/istio-ecosystem">Istio Ecosystem</a><a href="https://github.com/OpenDriveLab">OpenDriveLab</a><a href="https://github.com/commit-check/commit-check-action/network/dependents">and more →</a></p>
+<p class="cc-wrap cc-trust"><span>In the CI of</span><a href="https://github.com/apache">Apache</a><a href="https://github.com/freebsd">FreeBSD</a><a href="https://github.com/junit-team">JUnit</a><a href="https://github.com/TexasInstruments">Texas Instruments</a><a href="https://github.com/mila-iqia">Mila</a><a href="https://github.com/istio-ecosystem">Istio Ecosystem</a><a href="https://github.com/OpenDriveLab">OpenDriveLab</a><a href="https://github.com/OpenVisualCloud">Open Visual Cloud</a><a href="https://github.com/commit-check/commit-check-action/network/dependents">and more →</a></p>
 </section>
 
 <section class="cc-band cc-paths" id="where-it-runs" aria-labelledby="cc-paths-title">
