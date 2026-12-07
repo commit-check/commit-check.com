@@ -49,6 +49,16 @@ page that documents it.
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
 
+## v2.26.2 (2026-12-07) { #v2262 }
+
+### Fixed
+
+* A commit message file that is not there exits `2`, instead of checking `HEAD`'s message in its place. ([Exit codes](troubleshoot.md#exit-codes), [#759](https://github.com/commit-check/commit-check/pull/759))
+* CC006, CC007 and CC009 reject only the subjects git writes, so "Merge the parser tables" or "Revert the parser change" passes. ([CC006](rules.md#cc006), [CC007](rules.md#cc007), [#759](https://github.com/commit-check/commit-check/pull/759))
+* A broken regex in `allow_commit_types`, `allow_branch_types` or `allow_branch_names` names its setting and exits `2`. ([Exit codes](troubleshoot.md#exit-codes), [#759](https://github.com/commit-check/commit-check/pull/759))
+* `ignore_authors` finds a co-author in `Co-Authored-By:` as well as `Co-authored-by:`. ([`[commit]`](configuration.md#commit), [#759](https://github.com/commit-check/commit-check/pull/759))
+* A `CCHK_*` value that cannot be read exits `2`, and a misspelt `CCHK_*` name gets the unknown-setting notice. ([Environment variables](configuration.md#environment-variables), [#759](https://github.com/commit-check/commit-check/pull/759))
+
 ## v2.26.1 (2026-12-04) { #v2261 }
 
 ### Fixed
