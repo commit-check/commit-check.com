@@ -186,7 +186,7 @@ pushed:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.26.1
+    rev: v2.26.2
     hooks:
       - id: check-no-force-push
         stages: [pre-push]
@@ -413,10 +413,9 @@ tool adds nothing, an empty list does not mean no AI was used, and a listed
 tool may only have assisted.
 
 A setting that is not in force, such as a misspelt key, an `inherit_from`
-that could not be loaded, a `[files]` value that cannot be used or an invalid
-`CCHK_*` value, is printed on stderr and also listed in `notices`, which is
-empty when none was found (a misspelt `CCHK_*` name is not one Commit Check
-knows, so it goes unnoticed). A script can fail on it, though Commit Check
+that could not be loaded, a `[files]` value that cannot be used or an unknown
+`CCHK_*` variable, is printed on stderr and also listed in `notices`, which is
+empty when none was found. A script can fail on it, though Commit Check
 does not:
 
 ```console

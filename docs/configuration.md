@@ -276,7 +276,7 @@ Used from a hook definition, with no config file anywhere in the repository:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.26.1
+    rev: v2.26.2
     hooks:
       - id: check-message
         args:
@@ -295,6 +295,16 @@ replace hyphens with underscores, and prefix `CCHK_`:
 $ export CCHK_SUBJECT_MAX_LENGTH=72
 $ export CCHK_ALLOW_COMMIT_TYPES=feat,fix,docs,chore
 $ CCHK_SUBJECT_MAX_LENGTH=100 commit-check --message
+```
+
+A value that cannot be read stops the run with exit `2`, as the same value in
+the file does. An empty number or true/false value counts as unset, so a CI
+template that leaves one blank keeps working. A misspelt name gets the same
+[unknown setting](#settings-nothing-reads) notice as a misspelt key:
+
+```console
+$ CCHK_SUBJECT_MAX_LENGHT=3 commit-check -m < msg
+⚠ unknown setting CCHK_SUBJECT_MAX_LENGHT is ignored; did you mean CCHK_SUBJECT_MAX_LENGTH?
 ```
 
 The full mapping between the three forms:
@@ -416,7 +426,7 @@ These two sit above every section, at the top of the file.
 | `allow_wip_commits` | bool | true | Allow work-in-progress commits (e.g., "WIP: <commit message>"). |
 | `require_body` | bool | false | Require a body in the commit message. |
 | `body_max_line_length` | int | 0 | Maximum length of a body line. Lines with a URL, a single word with no space (a path, a hash) and the trailer block are not counted, and commits by `dependabot[bot]` and `renovate[bot]` skip it. `0` turns the check off — see [CC018](rules.md#cc018). |
-| `ignore_authors` | list[str] | [] (none ignored) | List of commit authors **or co-authors** (`Co-authored-by:` lines) to bypass all commit checks. Useful for bots (e.g., `"dependabot[bot]"`, `"coderabbitai[bot]"`). |
+| `ignore_authors` | list[str] | [] (none ignored) | List of commit authors **or co-authors** (`Co-authored-by:` lines, in any letter case) to bypass all commit checks. Useful for bots (e.g., `"dependabot[bot]"`, `"coderabbitai[bot]"`). |
 | `author_email_pattern` | str | `^.+@.+$` | Custom regex for the author email check. When empty, the built-in default pattern is used. This option only takes effect when the author_email check is enabled (`-e` / `--author-email`). |
 | `author_name_pattern` | str | "" (built-in default) | Custom regex for the author name check. When empty, the built-in default pattern is used (it is not disabled). This option only takes effect when the author_name check is enabled (`-n` / `--author-name`). |
 | `require_signed_off_by` | bool | false | Require "Signed-off-by" line in the commit message footer. |

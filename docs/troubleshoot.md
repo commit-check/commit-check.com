@@ -107,7 +107,7 @@ broken policy from a bad commit. Commit Check keeps them apart:
 |---|---|
 | `0` | Every enforced check passed, or every check was skipped. |
 | `1` | A check failed. This is a verdict on the commit. |
-| `2` | The run could not start, so nothing was validated: bad usage, a `--rev` that does not resolve, a directory git cannot read as a repository (not a repository, or refused for dubious ownership), a setting whose regex does not compile or whose value has the wrong type, or a config file that is missing, is not valid TOML, or names an unknown rule. |
+| `2` | The run could not start, so nothing was validated: bad usage, a commit message file that is not there, a `--rev` that does not resolve, a directory git cannot read as a repository (not a repository, or refused for dubious ownership), a setting whose regex does not compile (one item of `allow_commit_types`, `allow_branch_types` or `allow_branch_names` included) or whose value has the wrong type (in the file or in its `CCHK_*` variable), or a config file that is missing, is not valid TOML, or names an unknown rule. |
 
 A configuration error names the file it came from:
 
@@ -120,7 +120,16 @@ instead, and echoes the value it could not use:
 
 ```text
 Error: [commit] message_pattern is not a valid regex: '^(unclosed' (missing ), unterminated subpattern at position 1)
+Error: [branch] allow_branch_names is not a valid regex: 'release/[' (unterminated character set at position 8)
 Error: [commit] subject_max_length must be a whole number, got '50'
+Error: CCHK_SUBJECT_MAX_LENGTH: Cannot parse 'abc' as integer
+```
+
+A message file that is not there stops the run, instead of checking the
+message at `HEAD` in its place:
+
+```text
+Error: no commit message file at 'nosuchfile.txt'; to check a message's text, pipe it in: echo '<message>' | commit-check -m
 ```
 
 ## Something else
