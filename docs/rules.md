@@ -233,7 +233,10 @@ Renovate, in `renovate.json`:
 }
 ```
 
-Its subjects then start with `chore(deps): ` as well.
+Its subjects then start with `chore(deps): `, or `fix(deps): ` for a production
+dependency. A `commitMessagePrefix` in the same config wins over this preset,
+so remove it. Whichever bot, if you narrowed `allow_commit_types`, keep `chore`
+and `fix` in it.
 
 **Why is this bad?**
 
