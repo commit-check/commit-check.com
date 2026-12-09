@@ -212,6 +212,29 @@ and GitLab's revert buttons write the same `Revert "` subject. Whether reverts
 are allowed at all is [CC007](#cc007)'s call. A revert written by hand takes
 the `revert` type, which is in the default list: `revert: drop the cache`.
 
+Dependabot and Renovate do not write Conventional Commits subjects unless told
+to: Dependabot's `Bump lodash from 4.17.20 to 4.17.21` fails this rule. The
+length rules skip these bots, but this one does not, because an author name is
+easy to fake. Have the bot write the type instead. For Dependabot, in each
+`updates` entry of `.github/dependabot.yml`:
+
+```yaml
+commit-message:
+  prefix: "chore"
+  include: "scope"
+```
+
+Its subjects then read `chore(deps): bump lodash from 4.17.20 to 4.17.21`. For
+Renovate, in `renovate.json`:
+
+```json
+{
+  "extends": [":semanticCommits"]
+}
+```
+
+Its subjects then start with `chore(deps): ` as well.
+
 **Why is this bad?**
 
 A free-form subject can only be read by a human. A structured one can be read by
