@@ -175,6 +175,11 @@ In a job written by hand they are `--pr-title` and `--pr-body-ai-attribution`.
   `description_min_length` (CC503); see
   [Requiring an issue and a real description](policies.md#requiring-an-issue-and-a-real-description).
   `#123` and links to GitLab issues and work items count as references.
+- The files the merge request changes are counted, with no input, once
+  `cchk.toml` sets `[pull_request] max_changed_files` or
+  `ai_max_changed_files` ([CC504](../rules.md#cc504)). When the clone is too
+  shallow to reach the merge base, the check is skipped and says so; set
+  `GIT_DEPTH` to `"0"` for the job.
 - GitLab passes a job only the first 2700 characters of a description, so
   only that part is checked, and the job says so when it happens. Put the AI
   declaration boxes near the top of the merge request template, so a long
@@ -204,7 +209,7 @@ pipelines:
           clone:
             depth: full
           script:
-            - pipe: commit-check/commit-check:2.26.2
+            - pipe: commit-check/commit-check:2.27.0
 ```
 
 The pipe runs `commit-check-ci` from the commit-check release of the same
@@ -236,7 +241,7 @@ Each check is a variable, with the same defaults as the
 | `PR_BODY_AI_ATTRIBUTION` | `false` | The description, against the AI attribution rules. |
 
 ```yaml
-            - pipe: commit-check/commit-check:2.26.2
+            - pipe: commit-check/commit-check:2.27.0
               variables:
                 AUTHOR_EMAIL: 'true'
                 BRANCH: 'false'
@@ -278,7 +283,7 @@ with the **Pull requests: Read** scope, store it as a secured repository
 variable named `BITBUCKET_ACCESS_TOKEN`, and switch the two checks on:
 
 ```yaml
-            - pipe: commit-check/commit-check:2.26.2
+            - pipe: commit-check/commit-check:2.27.0
               variables:
                 PR_TITLE: 'true'
                 PR_BODY_AI_ATTRIBUTION: 'true'
@@ -291,7 +296,9 @@ being named.
 
 Once `cchk.toml` sets `[pull_request] require_issue_reference` (CC502) or
 `description_min_length` (CC503), the description is checked without
-`PR_BODY_AI_ATTRIBUTION`, so the step needs the token for them too.
+`PR_BODY_AI_ATTRIBUTION`, so the step needs the token for them too. A file
+cap ([CC504](../rules.md#cc504)) reads the clone, not the API, and needs no
+token; if the clone stops short of the merge base, set `clone: depth: full`.
 
 Without the token, or with one Bitbucket refuses, the two checks fail
 and say why: a title that could not be read is never checked as empty text.

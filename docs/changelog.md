@@ -11,6 +11,7 @@ page that documents it.
 
 | Version | What changed | Documented in |
 |---|---|---|
+| [2.27.0](#v2270) | A pull request may change at most so many files, with a smaller cap for AI-assisted ones (opt-in); a merge with a reworded message is still a merge | [CC504](rules.md#cc504) · [CC006](rules.md#cc006) |
 | [2.26.0](#v2260) | A pull request description must name an issue or say enough (opt-in); `ai_attribution = "require"` asks every commit to declare AI use | [CC502](rules.md#cc502) · [CC503](rules.md#cc503) · [Asking every commit to answer](guides/policies.md#asking-every-commit-to-answer) |
 | [2.25.0](#v2250) | Risky settings in committed coding agent config files reported: MCP servers approved without asking, another API endpoint, full access, workflows anyone can start (opt-in) | [Agent config rules](rules.md#agent-config-rules) · [`[agent]`](configuration.md#agent) |
 | [2.24.2](#v2242) | A Bitbucket Pipelines pipe runs `commit-check-ci` in a step with no install | [Bitbucket Pipelines](guides/other-ci.md#bitbucket-pipelines) |
@@ -48,6 +49,16 @@ page that documents it.
 | [2.6.0](#v260) | `--format json` and the Python API; `--compact`, `--no-banner` | [Command-line recipes](example.md#output-for-scripts-and-ci) |
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
+
+## v2.27.0 (2026-12-10) { #v2270 }
+
+### Added
+
+* `max_changed_files` and `ai_max_changed_files` cap the files a pull request changes, with a separate cap for pull requests an AI tool helped write; `--pr-files` checks them, and `commit-check-ci` runs it once a cap is set. ([CC504](rules.md#cc504), [#763](https://github.com/commit-check/commit-check/pull/763))
+
+### Fixed
+
+* CC006 tells a merge by its parents, so a merge with a reworded message no longer passes `allow_merge_commits = false`. ([CC006](rules.md#cc006), [#765](https://github.com/commit-check/commit-check/pull/765))
 
 ## v2.26.2 (2026-12-07) { #v2262 }
 

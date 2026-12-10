@@ -160,8 +160,9 @@ Run with `-t` / `--tag`.
 
 ### Pull request rules (`CC5xx`) { #pr-rules }
 
-Run with `--pr-body`, on a pull or merge request description piped on stdin.
-Each is off until its `[pull_request]` option is set.
+CC501 to CC503 run with `--pr-body`, on a pull or merge request description
+piped on stdin, and CC504 with `--pr-files`, on the files the pull request
+changes. Each is off until its `[pull_request]` option is set.
 
 <div class="rules-index" markdown>
 
@@ -170,6 +171,7 @@ Each is off until its `[pull_request]` option is set.
 | [CC501](#cc501) | `ai-declaration` | The pull request description does not say whether AI tools were used | `--pr-body` | ⚪ Off |
 | [CC502](#cc502) | `issue-reference` | The pull request description does not reference an issue | `--pr-body` | ⚪ Off |
 | [CC503](#cc503) | `description-min-length` | The pull request description is too short | `--pr-body` | ⚪ Off |
+| [CC504](#cc504) | `max-changed-files` | The pull request changes too many files | `--pr-files` | ⚪ Off |
 
 </div>
 
@@ -448,6 +450,13 @@ The squash-merge ` (#123)`, the two dependency bots and the subjects
 
 Rejects merge commits — the `Merge branch '...'` commits that `git pull`
 creates.
+
+A commit with more than one parent is a merge whatever its message says, so a
+merge whose message was reworded, for example to `feat: bring in the parser`,
+is rejected too. In the `commit-msg` hook the commit does not exist yet, so a
+merge under way (`git merge`, or `git commit` after resolving a conflict) is
+recognised by git's `MERGE_HEAD`. A message piped on stdin names no commit, so
+only its subject is checked.
 
 **Why is this bad?**
 
@@ -1499,6 +1508,71 @@ Drop the cache when the config changes, so a new rule takes effect on the next r
 
 * `pull_request.description_min_length` — the fewest characters of the
   author's own words. `0` (the default) turns the rule off.
+
+### max-changed-files (CC504) { #cc504 }
+
+**What it does**
+
+Checks that a pull request changes no more files than its cap. It runs under
+`--pr-files <base>...<head>` when `pull_request.max_changed_files` or
+`pull_request.ai_max_changed_files` is above `0`.
+
+Files are counted the way a forge's "Files changed" tab counts them, from the
+merge base of the two ends to the head: an added, changed or deleted file
+counts once, a renamed file once, and a file added and removed again not at
+all.
+
+`ai_max_changed_files` is a second cap, for pull requests an AI tool helped
+write: it applies when any of their commits has an AI trailer or an AI author,
+the ones [CC013](#cc013) and [CC017](#cc017) find. When both caps apply, the
+smaller one wins.
+
+An author in `commit.ignore_authors` is skipped. The author is whoever the
+check runs as (`GIT_AUTHOR_NAME`, else git's `user.name`); co-authors are not
+read. When the clone is too shallow to hold the merge base, the rule is skipped
+and says so: fetch the full history.
+
+`commit-check-ci` runs it on GitLab merge requests and Bitbucket pull requests
+once `cchk.toml` sets a cap. The Action and the GitHub App do not run it; in a
+GitHub Actions workflow, check out with `fetch-depth: 0` and run
+`commit-check --pr-files origin/${{ github.base_ref }}...HEAD` in a step.
+
+**Why is this bad?**
+
+Nobody reads a pull request of several hundred files line by line: it gets
+skimmed, or approved unread. Coding agents make such pull requests cheap to
+open, with a sweeping rename, a reformatted directory or a change that
+wandered past its task. A cap sends them back to be split, and a smaller AI
+cap keeps AI-assisted changes to a size a reviewer can actually read.
+
+**Example**
+
+```toml title="cchk.toml"
+[pull_request]
+max_changed_files = 100
+ai_max_changed_files = 30
+```
+
+```console
+$ commit-check --pr-files origin/main...HEAD
+✖ Pull request rejected by Commit Check · 1 check failed
+
+✖ CC504 max-changed-files failed: 42 files
+  AI-assisted pull requests may change at most 30 files
+  Suggest: Split it into smaller pull requests, or raise ai_max_changed_files in the [pull_request] config
+  Docs:    https://commit-check.com/rules/#cc504
+```
+
+Use instead: split the change into pull requests of at most 30 files, or
+raise the cap for a change that has to land at once.
+
+**Options**
+
+* `pull_request.max_changed_files` — the most files any pull request may
+  change. `0` (the default) turns this cap off.
+* `pull_request.ai_max_changed_files` — the most files a pull request with an
+  AI-assisted or AI-authored commit may change. `0` (the default) turns this
+  cap off.
 
 ## Agent config rules
 
