@@ -28,9 +28,9 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 <section class="cc-band cc-band--ink cc-hero" aria-labelledby="cc-title">
 <div class="cc-wrap cc-hero__copy">
 <p class="cc-pill"><span class="cc-pill__dot"></span>Open source · MIT licensed</p>
-<h1 id="cc-title" class="cc-display">Catch bad commits <span class="cc-accent">before they merge.</span></h1>
+<h1 id="cc-title" class="cc-display">Catch bad commits, <span class="cc-accent">human or AI.</span></h1>
 <div class="cc-hero__row">
-<p class="cc-lede"><strong>Commit policy as code for teams and AI agents.</strong> One <code>cchk.toml</code> for messages, branches, authors and sign-offs, enforced in your commit hook, in CI, on every pull request and inside your AI agent.</p>
+<p class="cc-lede"><strong>Commit policy as code for teams and AI agents.</strong> One <code>cchk.toml</code> for how AI help is disclosed, what an agent&rsquo;s settings may allow, and how every message and branch is written, enforced in your commit hook, in CI, on every pull request and inside your AI agent.</p>
 <div class="cc-actions">
 <a class="cc-btn cc-btn--primary" href="https://github.com/apps/commit-check">Install the GitHub App <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="cc-install"><span class="cc-install__sigil" aria-hidden="true">$</span><code>pip install commit-check</code><button class="cc-copy" type="button" data-copy="pip install commit-check" aria-label="Copy the install command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.2A1.5 1.5 0 0 0 9 2H4a2 2 0 0 0-2 2v5a1.5 1.5 0 0 0 1.2 1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
@@ -39,39 +39,46 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 </div>
 <div class="cc-wrap cc-stage">
 <!--
-  A transcript of a real run: commit-check 2.20.4 as a pre-commit
-  commit-msg hook. Git's own "1 file changed" summary after the last
-  line is left out, nothing else is.
+  A transcript of a real run: commit-check 2.27.0 as a pre-commit
+  commit-msg hook, with ai_attribution = "disclose" in cchk.toml. The
+  first commit carries Claude Code's default co-author trailer. Git's own
+  "1 file changed" summary after the last line is left out, nothing else is.
 -->
-<figure class="cc-term" aria-label="A commit-msg hook rejects a commit message, suggests the fix, then accepts the corrected message">
+<figure class="cc-term" aria-label="A commit-msg hook rejects a commit that credits an AI tool as a co-author, suggests the disclosure line, then accepts the corrected commit">
 <div class="cc-term__bar" aria-hidden="true"><span class="cc-dots"><i></i><i></i><i></i></span><span>~/app · feature/streaming · commit-msg hook</span></div>
-<div class="cc-term__body cc-tl" data-loop="15500">
-<div class="cc-line"><span class="cc-sigil">❯ </span><span data-type="400" data-speed="42">git commit -m "Fix: add streaming support"</span><i class="cc-caret" data-until="2500"></i></div>
-<div class="cc-line cc-row" data-on="2500"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-fail">Failed</span></div>
-<div class="cc-line cc-t-dim" data-on="2650">- hook id: check-message</div>
-<div class="cc-line cc-t-dim" data-on="2750">- exit code: 1</div>
-<div class="cc-line cc-gap" data-on="2900"><span class="cc-t-fail cc-b">✖ Commit rejected by Commit Check</span><span class="cc-t-dim"> · 1 check failed</span></div>
-<div class="cc-line cc-gap" data-on="3100"><span class="cc-t-fail cc-b">✖ CC001</span> message failed: Fix: add streaming support</div>
-<div class="cc-line cc-t-dim" data-on="3250">  The commit message should follow Conventional Commits. See https://www.conventionalcommits.org</div>
-<div class="cc-line" data-on="3400">  <span class="cc-t-blue">Suggest:</span> Use "<span class="cc-t-pass cc-b">fix: add streaming support</span>"</div>
-<div class="cc-line cc-t-dim" data-on="3500">  Docs:    https://commit-check.com/rules/#cc001</div>
-<div class="cc-line cc-gap" data-on="5200"><span class="cc-sigil">❯ </span><span data-type="5600" data-speed="42">git commit -m "fix: add streaming support"</span><i class="cc-caret" data-from="5200" data-until="7700"></i></div>
-<div class="cc-line cc-row" data-on="7700"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-pass">Passed</span></div>
-<div class="cc-line cc-t-dim" data-on="7900">[feature/streaming 276fd07] fix: add streaming support</div>
+<div class="cc-term__body cc-tl" data-loop="17500">
+<div class="cc-line"><span class="cc-sigil">❯ </span><span data-type="400" data-speed="42">git commit</span><i class="cc-caret" data-until="1400"></i></div>
+<div class="cc-line cc-row" data-on="1400"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-fail">Failed</span></div>
+<div class="cc-line cc-t-dim" data-on="1550">- hook id: check-message</div>
+<div class="cc-line cc-t-dim" data-on="1650">- exit code: 1</div>
+<div class="cc-line cc-gap" data-on="1800"><span class="cc-t-fail cc-b">✖ Commit rejected by Commit Check</span><span class="cc-t-dim"> · 2 checks failed</span></div>
+<div class="cc-line cc-gap" data-on="2000"><span class="cc-t-fail cc-b">✖ CC014</span> ai-disclosure failed: Co-Authored-By: Claude &lt;noreply@anthropic.com&gt;</div>
+<div class="cc-line cc-t-dim" data-on="2150">  AI assistance is not disclosed with Assisted-by or Generated-by — detected: Claude Code</div>
+<div class="cc-line" data-on="2300">  <span class="cc-t-blue">Suggest:</span> Disclose the tool with "<span class="cc-t-pass cc-b">Assisted-by: Claude</span>"</div>
+<div class="cc-line cc-t-dim" data-on="2400">  Docs:    https://commit-check.com/rules/#cc014</div>
+<div class="cc-line cc-gap" data-on="2600"><span class="cc-t-fail cc-b">✖ CC015</span> ai-co-author failed: Co-Authored-By: Claude &lt;noreply@anthropic.com&gt;</div>
+<div class="cc-line cc-t-dim" data-on="2750">  An AI tool is credited as a co-author: Claude Code</div>
+<div class="cc-line" data-on="2900">  <span class="cc-t-blue">Suggest:</span> Use "<span class="cc-t-pass cc-b">Assisted-by: Claude</span>" in place of the co-author line</div>
+<div class="cc-line cc-t-dim" data-on="3000">  Docs:    https://commit-check.com/rules/#cc015</div>
+<div class="cc-line cc-gap" data-on="5200"><span class="cc-sigil">❯ </span><span data-type="5600" data-speed="42">git commit -m "feat: add streaming support" -m "Assisted-by: Claude"</span><i class="cc-caret" data-from="5200" data-until="8800"></i></div>
+<div class="cc-line cc-row" data-on="8800"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-pass">Passed</span></div>
+<div class="cc-line cc-t-dim" data-on="9000">[feature/streaming 2d519f5] feat: add streaming support</div>
 </div>
 </figure>
 <!-- The same policy on a pull request: one rule per row, the failing one first
      with the fix the engine prints for it (see the Action demo below). -->
-<figure class="cc-prcheck" aria-label="The same policy on a pull request: one failing check, with its fix">
+<figure class="cc-prcheck" aria-label="The same policy on a pull request: the description names no issue and fails, with its fix; the AI and format checks pass">
 <div class="cc-term__bar" aria-hidden="true"><span>acme/widgets · pull request #128</span></div>
 <p class="cc-prcheck__head"><span>Commit Check</span><span class="cc-prcheck__sum">1 failing</span></p>
 <ul>
-<li class="cc-prcheck__row is-fail"><i class="cc-st cc-st--fail" aria-hidden="true"></i><span class="cc-sr">Failed: </span><span>Branch name</span><code>CC201</code></li>
-<li class="cc-prcheck__fix"><code><span class="cc-t-fail">− Feature/Add-Login</span><span class="cc-t-pass">+ feature/Add-Login</span></code></li>
+<li class="cc-prcheck__row is-fail"><i class="cc-st cc-st--fail" aria-hidden="true"></i><span class="cc-sr">Failed: </span><span>Issue reference</span><code>CC502</code></li>
+<li class="cc-prcheck__fix"><code><span class="cc-t-pass">+ Fixes #127</span></code></li>
+<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI disclosure</span><code>CC014</code></li>
+<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI co-author</span><code>CC015</code></li>
+<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI author</span><code>CC017</code></li>
+<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI declaration</span><code>CC501</code></li>
 <li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Commit messages</span><code>CC001</code></li>
-<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Author email</span><code>CC102</code></li>
-<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Signed-off-by</span><code>CC012</code></li>
-<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI attribution</span><code>CC013</code></li>
+<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Branch name</span><code>CC201</code></li>
 </ul>
 </figure>
 </div>
