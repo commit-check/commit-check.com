@@ -67,16 +67,16 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 </figure>
 <!-- The same policy on a pull request: one rule per row, the failing one first
      with the fix the engine prints for it (see the Action demo below). -->
-<figure class="cc-prcheck" aria-label="The same policy on a pull request: an agent setting that turns off every permission prompt fails, the AI and format checks pass">
+<figure class="cc-prcheck" aria-label="The same policy on a pull request: the description names no issue and fails, with its fix; the AI and format checks pass">
 <div class="cc-term__bar" aria-hidden="true"><span>acme/widgets · pull request #128</span></div>
 <p class="cc-prcheck__head"><span>Commit Check</span><span class="cc-prcheck__sum">1 failing</span></p>
 <ul>
-<li class="cc-prcheck__row is-fail"><i class="cc-st cc-st--fail" aria-hidden="true"></i><span class="cc-sr">Failed: </span><span>Agent settings</span><code>CC603</code></li>
-<li class="cc-prcheck__fix"><code><span class="cc-t-fail">− "defaultMode": "bypassPermissions"</span></code></li>
+<li class="cc-prcheck__row is-fail"><i class="cc-st cc-st--fail" aria-hidden="true"></i><span class="cc-sr">Failed: </span><span>Issue reference</span><code>CC502</code></li>
+<li class="cc-prcheck__fix"><code><span class="cc-t-pass">+ Fixes #127</span></code></li>
 <li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI disclosure</span><code>CC014</code></li>
 <li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI co-author</span><code>CC015</code></li>
+<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI author</span><code>CC017</code></li>
 <li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>AI declaration</span><code>CC501</code></li>
-<li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Issue reference</span><code>CC502</code></li>
 <li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Commit messages</span><code>CC001</code></li>
 <li class="cc-prcheck__row"><i class="cc-st cc-st--pass" aria-hidden="true"></i><span class="cc-sr">Passed: </span><span>Branch name</span><code>CC201</code></li>
 </ul>
