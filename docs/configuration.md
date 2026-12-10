@@ -276,7 +276,7 @@ Used from a hook definition, with no config file anywhere in the repository:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.26.2
+    rev: v2.27.0
     hooks:
       - id: check-message
         args:
@@ -500,6 +500,8 @@ Read by `--files`. See [Agent config rules](rules.md#agent-config-rules).
 | `require_issue_reference` | bool | false | A pull request description checked with `--pr-body` must name an issue: `#123`, `GH-123`, `owner/repo#123`, or a link to an issue on GitHub, GitLab or Bitbucket Cloud, or to a Jira ticket. References in HTML comments and code do not count. See [CC502](rules.md#cc502). |
 | `issue_reference_pattern` | str | "" (the forms above) | A regex that replaces what counts as naming an issue, e.g. `"\\bPROJ-\\d+\\b"` for the Jira keys of one project. See [CC502](rules.md#cc502). |
 | `description_min_length` | int | 0 (rule off) | A pull request description checked with `--pr-body` must have at least this many characters of the author's own words. HTML comments, headings, task-list lines, rules (`---`) and empty bullets do not count, so an untouched template fails. See [CC503](rules.md#cc503). |
+| `max_changed_files` | int | 0 (rule off) | A pull request checked with `--pr-files` may change at most this many files, counted from the merge base as a forge's "Files changed" tab counts them. Run by the CLI and `commit-check-ci`. See [CC504](rules.md#cc504). |
+| `ai_max_changed_files` | int | 0 (rule off) | The same cap for a pull request with a commit an AI tool signed or authored, usually smaller; when both apply, the smaller wins. See [CC504](rules.md#cc504). |
 | `body_ai_attribution` | bool | false | GitHub App only. Check the pull request description against the AI rules (CC013 to CC016), and its AI declaration boxes when `ai_declaration_checkboxes` is set. The Action's `pr-body-ai-attribution` input does the same. See [AI-written pull requests](guides/github-app.md#ai-written-pull-requests). |
 | `ai_label` | bool or str | false | GitHub App only. Label a pull request an AI tool wrote any of: `true` for `ai-assisted`, or the label's name. Labels are only added, never removed. |
 
