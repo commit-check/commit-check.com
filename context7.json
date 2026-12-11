@@ -6,5 +6,5 @@
   "description": "Commit policy as code for teams and AI agents. Checks commit messages, branch names, authors, sign-off and AI attribution in pre-commit hooks, CI and pull requests.",
   "folders": ["docs"],
   "excludeFolders": ["docs/blog"],
-  "excludeFiles": ["changelog.md", "privacy.md", "terms.md", "requirements.txt", "robots.txt"]
+  "excludeFiles": ["README.md", "changelog.md", "privacy.md", "terms.md", "requirements.txt", "robots.txt"]
 }
