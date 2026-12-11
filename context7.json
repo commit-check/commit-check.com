@@ -1,0 +1,10 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/commit-check/commit-check.com",
+  "public_key": "pk_u528XdcFFnB13gFlEqEJc",
+  "projectTitle": "Commit Check",
+  "description": "Commit policy as code for teams and AI agents. Checks commit messages, branch names, authors, sign-off and AI attribution in pre-commit hooks, CI and pull requests.",
+  "folders": ["docs"],
+  "excludeFolders": ["docs/blog"],
+  "excludeFiles": ["changelog.md", "privacy.md", "terms.md", "requirements.txt", "robots.txt"]
+}
