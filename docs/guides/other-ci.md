@@ -1,3 +1,8 @@
+---
+seo_title: "Check commits and branch names in GitLab CI and Bitbucket · Commit Check"
+description: "Run Commit Check on every merge or pull request: the GitLab CI/CD Catalog component, the Bitbucket Pipe and an Azure Pipelines job."
+---
+
 # GitLab CI, Bitbucket and Azure Pipelines
 
 On GitHub, the [Action](github-actions.md) and the [App](github-app.md) check

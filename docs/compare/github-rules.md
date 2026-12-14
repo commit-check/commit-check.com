@@ -1,3 +1,8 @@
+---
+seo_title: "Commit Check vs GitHub rulesets for commits and branches"
+description: "What GitHub's built-in rules can enforce on commit messages, branch names and authors, which plan each needs, and what they leave out."
+---
+
 # Compared with GitHub's built-in rules
 
 GitHub can enforce some of the same policies natively — but the useful ones sit

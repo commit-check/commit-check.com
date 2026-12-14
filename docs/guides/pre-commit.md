@@ -1,3 +1,8 @@
+---
+seo_title: "Commit message and branch name pre-commit hooks · Commit Check"
+description: "Check commit messages, branch names, authors, files and tags before they leave your machine with the Commit Check pre-commit hooks."
+---
+
 # Pre-commit hook
 
 A pre-commit hook is the cheapest place to enforce commit policy: the developer

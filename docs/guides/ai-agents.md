@@ -1,3 +1,8 @@
+---
+seo_title: "Check AI-assisted commits and agent settings · Commit Check"
+description: "Require or block AI co-author and Assisted-by trailers, stop --no-verify, and check agent settings such as .claude/settings.json before they merge."
+---
+
 # With AI coding agents
 
 A coding agent commits more often than a person, and when a hook rejects a

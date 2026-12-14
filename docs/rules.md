@@ -1,3 +1,8 @@
+---
+seo_title: "Commit Check rules: commits, branches, PRs and AI agents"
+description: "Every Commit Check rule, CC001 to CC604: what it checks, how to turn it on, and the failure it prints."
+---
+
 # Rules
 
 Every check that can report a failure has a **stable rule ID**. Rule IDs never
