@@ -15,7 +15,9 @@ commit's author and the files it changes are one option away. On GitLab the
 [Commit Check component](https://gitlab.com/explore/catalog/commit-check/commit-check)
 in the CI/CD Catalog adds the job for you, and on Bitbucket the
 [Commit Check pipe](https://bitbucket.org/commit-check/commit-check) runs it
-in a step.
+in a step. Bitbucket Cloud also has a
+[merge check](#bitbucket-merge-check) that runs on Atlassian, with no
+pipeline at all.
 
 On Azure Pipelines, and on any other CI, the job is
 [written by hand](#azure-pipelines).
@@ -311,6 +313,53 @@ The two checks work as in the
 [GitLab section](#merge-request-title-and-description). Editing a pull
 request does not start a pipeline, so run the step again after an edit.
 
+## Bitbucket merge check { #bitbucket-merge-check }
+
+The Commit Check app for Bitbucket Cloud adds two
+[custom merge checks](https://support.atlassian.com/bitbucket-cloud/docs/set-up-and-use-custom-merge-checks/)
+to pull requests. It runs entirely on Atlassian: the same commit-check
+release runs inside the app, so there is no pipeline step, no build minutes
+and no token to store.
+
+1. [Install Commit Check][install] on your workspace. A workspace admin
+   approves it.
+2. Turn on custom merge checks for the workspace, once: **Workspace
+   settings** > **Custom merge checks** (under **Workflow**) > **Enable**.
+3. In each repository: **Repository settings** > **Custom merge checks** >
+   **Add check** next to Commit Check, pick a check and the target branch,
+   and **Save**. On Premium a project admin can add them once for every
+   repository in the project and mark them **required**.
+
+| Check | Runs | Checks |
+|---|---|---|
+| **Commit Check** | On every push to the pull request | Every commit's message and author, the source branch name, and the description's AI rules when `[pull_request] body_ai_attribution = true` |
+| **Commit Check merge message** | When someone presses Merge | The message a squash merge is about to land; other strategies land the commits already checked |
+
+The rules come from `cchk.toml` on the **destination** branch, so a pull
+request cannot loosen the rules it is checked against. `[jira]` and
+`require_rebase_target` work as with the [GitHub App](github-app.md).
+`require_verified` shows as skipped, since Bitbucket does not tell apps
+whether a commit is verified, and `inherit_from` is not fetched, since the
+app makes no outside requests.
+
+A failed check blocks the merge only when it is **required**, which is a
+Premium setting; on other plans it shows on the pull request as a warning.
+The source is
+[commit-check-bitbucket](https://github.com/commit-check/commit-check-bitbucket).
+
+### Pipe or merge check? { #pipe-or-merge-check }
+
+| | Merge check | Pipe |
+|---|---|---|
+| Setup | Install once for the workspace, add the check per repository | A step in each repository's `bitbucket-pipelines.yml` |
+| Runs on | Atlassian, no build minutes | Your Pipelines, build minutes |
+| Checks | Messages, authors, branch, squash message at merge, description AI rules | Messages, branch; authors, files, title and description as variables |
+| Pull request description | Read by the app, no token | Read with a repository access token |
+| Organization config | Not fetched (`inherit_from`) | Fetched |
+
+They read the same `cchk.toml` and report the same rule IDs, so a team can
+run both, as on GitHub with the [App and the Action](integrations.md#app-or-action).
+
 ## Azure Pipelines
 
 `commit-check-ci` knows GitLab's and Bitbucket's variables. Anywhere else it
@@ -395,3 +444,5 @@ steps:
     ```console
     $ echo "${SYSTEM_PULLREQUEST_SOURCEBRANCH#refs/heads/}" | commit-check --branch
     ```
+
+[install]: https://developer.atlassian.com/console/install/a9880bba-775a-4485-b085-00a72f522fcb?signature=AYABeD%2FhFZA0htN%2Faiya4gn6oHsAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAABkLcrcJ50cl7kZfJt5W44D%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLH6nF3cAK8i6xDvra%2Fo41EmPIoBsRLz7H1OxRmbYWw8QlIrdisdCpt44sV9xgCqccRAXtRxvn0JRq9e%2Bgh%2FkSp9e8%3D&product=bitbucket
