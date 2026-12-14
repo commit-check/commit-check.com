@@ -7,6 +7,10 @@ they run inside your own environment and are governed by the [MIT
 licence](https://github.com/commit-check/commit-check/blob/main/LICENSE) of the
 repository you got them from.
 
+They also cover the free [merge check for Bitbucket
+Cloud](guides/other-ci.md#bitbucket-merge-check); the sections on plans and
+billing apply only to the GitHub App.
+
 Installing the App means you accept these terms.
 
 ## What the service does

@@ -10,6 +10,7 @@ developer sees locally and what is enforced on the pull request.
 | [GitHub Action](github-actions.md) | On every push and pull request, in CI | No | A workflow file in each repository |
 | [GitHub App](github-app.md) | On every push and pull request, hosted | No | Install once for the organization |
 | [GitLab CI, Bitbucket Pipelines](other-ci.md) | On every merge or pull request, in CI | No | Two lines in each repository's pipeline file |
+| [Bitbucket merge check](other-ci.md#bitbucket-merge-check) | On every push to a pull request, and at merge, hosted | Unless it is required, a Premium setting | Install once for the workspace, add the check per repository |
 | [Azure Pipelines, any other CI](other-ci.md#azure-pipelines) | On every pull request, in CI | No | A job in each repository's pipeline file |
 | [Command line](../example.md) | Wherever you call it: a range of commits, a CI you write yourself | — | `pip install commit-check` |
 | [MCP server](mcp.md) | Before the commit exists, inside an AI coding agent | — | One entry in the agent's MCP config |
@@ -74,6 +75,10 @@ request and checks its branch, every commit it adds and, if asked, its title
 and description. On GitLab a component from the CI/CD Catalog adds that job,
 and on Bitbucket a pipe runs it in a step.
 [Set it up →](other-ci.md)
+
+On Bitbucket Cloud the merge check is the hosted choice, like the GitHub App:
+installed once for the workspace, it runs on Atlassian with no pipeline.
+[Set it up →](other-ci.md#bitbucket-merge-check)
 
 ## MCP server
 
