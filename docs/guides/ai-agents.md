@@ -1,3 +1,8 @@
+---
+seo_title: "Check AI-assisted commits and agent settings · Commit Check"
+description: "Keep AI coding agents on your commit policy: block --no-verify, check commits before the agent hands over, and check its settings before they merge."
+---
+
 # With AI coding agents
 
 A coding agent commits more often than a person, and when a hook rejects a

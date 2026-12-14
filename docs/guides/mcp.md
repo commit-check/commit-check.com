@@ -1,3 +1,8 @@
+---
+seo_title: "Commit Check MCP server: commit policy inside your AI agent"
+description: "Give your AI coding agent Commit Check tools over MCP, so it checks the message, branch name and author against cchk.toml before it commits."
+---
+
 # MCP server
 
 [commit-check-mcp](https://github.com/commit-check/commit-check-mcp) exposes

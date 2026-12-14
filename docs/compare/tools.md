@@ -1,3 +1,8 @@
+---
+seo_title: "Commit Check vs commitlint, gitlint and other commit linters"
+description: "How Commit Check compares with commitlint, gitlint, action-semantic-pull-request, GitLab push rules and Bitbucket commit apps, and when to pick each."
+---
+
 # Compared with other tools
 
 What else checks commit messages, branch names and pull or merge request

@@ -1,3 +1,8 @@
+---
+seo_title: "Commit Check GitHub Action: commits, branches, PR titles"
+description: "Check commit messages, branch names, pull request titles and AI attribution on every pull request with commit-check-action, and make it a required check."
+---
+
 # GitHub Action
 
 A local hook can be skipped with `git commit --no-verify`. The Action runs in
