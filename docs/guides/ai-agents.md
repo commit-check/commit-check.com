@@ -1,6 +1,6 @@
 ---
 seo_title: "Check AI-assisted commits and agent settings · Commit Check"
-description: "Require or block AI co-author and Assisted-by trailers, stop --no-verify, and check agent settings such as .claude/settings.json before they merge."
+description: "Keep AI coding agents on your commit policy: block --no-verify, check commits before the agent hands over, and check its settings before they merge."
 ---
 
 # With AI coding agents
