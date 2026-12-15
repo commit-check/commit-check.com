@@ -11,6 +11,7 @@ page that documents it.
 
 | Version | What changed | Documented in |
 |---|---|---|
+| [2.28.0](#v2280) | A pull request may change at most so many lines, lock files left out, with a smaller cap for AI-assisted ones (opt-in); release bots' branches pass the branch check | [CC505](rules.md#cc505) · [CC201](rules.md#cc201) |
 | [2.27.0](#v2270) | A pull request may change at most so many files, with a smaller cap for AI-assisted ones (opt-in); a merge with a reworded message is still a merge | [CC504](rules.md#cc504) · [CC006](rules.md#cc006) |
 | [2.26.0](#v2260) | A pull request description must name an issue or say enough (opt-in); `ai_attribution = "require"` asks every commit to declare AI use | [CC502](rules.md#cc502) · [CC503](rules.md#cc503) · [Asking every commit to answer](guides/policies.md#asking-every-commit-to-answer) |
 | [2.25.0](#v2250) | Risky settings in committed coding agent config files reported: MCP servers approved without asking, another API endpoint, full access, workflows anyone can start (opt-in) | [Agent config rules](rules.md#agent-config-rules) · [`[agent]`](configuration.md#agent) |
@@ -49,6 +50,17 @@ page that documents it.
 | [2.6.0](#v260) | `--format json` and the Python API; `--compact`, `--no-banner` | [Command-line recipes](example.md#output-for-scripts-and-ci) |
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
+
+## v2.28.0 (2026-12-15) { #v2280 }
+
+### Added
+
+* `max_changed_lines` and `ai_max_changed_lines` cap the lines a pull request changes, not counting lock files; `--pr-files` checks them with CC504. ([CC505](rules.md#cc505), [#770](https://github.com/commit-check/commit-check/pull/770))
+
+### Fixed
+
+* Branches opened by release-please, Changesets, pre-commit.ci and create-pull-request pass CC201 without `allow_branch_names`. ([CC201](rules.md#cc201), [#772](https://github.com/commit-check/commit-check/pull/772))
+* CC013 on an `Assisted-by:` line says where to disclose AI use, not only to remove the line. ([CC013](rules.md#cc013), [#773](https://github.com/commit-check/commit-check/pull/773))
 
 ## v2.27.0 (2026-12-10) { #v2270 }
 

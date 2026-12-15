@@ -62,8 +62,8 @@ whose name you cannot choose:
 | release-please | `release-please--branches--main`, plus `--components--<name>` in a monorepo | `chore(main): release 1.2.3` |
 | [changesets/action](https://github.com/changesets/action) | `changeset-release/main` | `Version Packages` |
 
-The default branch rule, [CC201](../rules.md#cc201), rejects both names.
-Allow the ones you use:
+The branch rule, [CC201](../rules.md#cc201), accepts both names from CLI
+2.28.0. An earlier version rejects them, so allow the ones you use:
 
 ```toml title="cchk.toml"
 [branch]

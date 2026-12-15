@@ -148,7 +148,7 @@ Replace the hook:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.27.0
+    rev: v2.28.0
     hooks:
       - id: check-message
 ```
