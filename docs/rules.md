@@ -166,8 +166,8 @@ Run with `-t` / `--tag`.
 ### Pull request rules (`CC5xx`) { #pr-rules }
 
 CC501 to CC503 run with `--pr-body`, on a pull or merge request description
-piped on stdin, and CC504 with `--pr-files`, on the files the pull request
-changes. Each is off until its `[pull_request]` option is set.
+piped on stdin, and CC504 and CC505 with `--pr-files`, on the files and lines
+the pull request changes. Each is off until its `[pull_request]` option is set.
 
 <div class="rules-index" markdown>
 
@@ -177,6 +177,7 @@ changes. Each is off until its `[pull_request]` option is set.
 | [CC502](#cc502) | `issue-reference` | The pull request description does not reference an issue | `--pr-body` | ⚪ Off |
 | [CC503](#cc503) | `description-min-length` | The pull request description is too short | `--pr-body` | ⚪ Off |
 | [CC504](#cc504) | `max-changed-files` | The pull request changes too many files | `--pr-files` | ⚪ Off |
+| [CC505](#cc505) | `max-changed-lines` | The pull request changes too many lines | `--pr-files` | ⚪ Off |
 
 </div>
 
@@ -716,6 +717,15 @@ mechanically rather than relitigated in every review.
   Suggest: This project does not accept AI attribution in commit messages. Remove the AI trailer lines and re-commit.
 ```
 
+When the line is a disclosure such as `Assisted-by:`, the suggestion also says
+where to disclose AI use instead:
+
+```text
+✖ CC013 ai-attribution failed: Claude Code
+  AI attribution is forbidden in this project — detected: Claude Code
+  Suggest: Remove the AI lines and re-commit; disclose AI use where the contributing guide says, e.g. the PR description.
+```
+
 **Options**
 
 * `commit.ai_attribution` — `"forbid"` enables this rule. `"ignore"` (the
@@ -1047,7 +1057,10 @@ Checks that the current branch name follows the
 `<type>/<description>`.
 
 `main`, `master`, `develop`, `HEAD`, `PR-*`, and the `gh-readonly-queue/*`
-branches GitHub's merge queue creates are always accepted.
+branches GitHub's merge queue creates are always accepted. So are the branches
+release bots open their pull requests from: release-please's
+`release-please--branches--*`, Changesets' `changeset-release/*`, pre-commit.ci's
+`pre-commit-ci-update-config` and create-pull-request's `create-pull-request/*`.
 
 By default only the type is checked, and any description after the `/` is
 accepted. With `require_description_grammar` the description has to follow
@@ -1578,6 +1591,72 @@ raise the cap for a change that has to land at once.
 * `pull_request.ai_max_changed_files` — the most files a pull request with an
   AI-assisted or AI-authored commit may change. `0` (the default) turns this
   cap off.
+
+### max-changed-lines (CC505) { #cc505 }
+
+**What it does**
+
+Checks that a pull request adds and removes no more lines than its cap. It
+runs under `--pr-files <base>...<head>` when `pull_request.max_changed_lines`
+or `pull_request.ai_max_changed_lines` is above `0`, next to
+[CC504](#cc504) when that is set too.
+
+Lines are counted from the merge base to the head, as a forge's `+` and `−`
+numbers count them: each added line and each removed line counts once. Three
+kinds of change count nothing:
+
+* lock files, matched by name in any folder: `Cargo.lock`, `Gemfile.lock`,
+  `Package.resolved`, `Pipfile.lock`, `Podfile.lock`, `bun.lock`,
+  `composer.lock`, `flake.lock`, `go.sum`, `gradle.lockfile`, `mix.lock`,
+  `npm-shrinkwrap.json`, `package-lock.json`, `packages.lock.json`,
+  `pdm.lock`, `pnpm-lock.yaml`, `poetry.lock`, `pubspec.lock`, `uv.lock` and
+  `yarn.lock`;
+* binary files;
+* a file renamed without a change.
+
+So a dependency bump that rewrites a lock file stays within the cap.
+
+`ai_max_changed_lines` is a second cap for pull requests an AI tool helped
+write, found the same way as for CC504. When both caps apply, the smaller one
+wins. Authors in `commit.ignore_authors`, shallow clones, `commit-check-ci`,
+the Action and the App are handled as for [CC504](#cc504).
+
+**Why is this bad?**
+
+A file count misses the pull request that changes five files and rewrites
+3,000 lines in them. The line count is closer to how much a reviewer has to
+read. In the [FairPR benchmark](https://github.com/fairpr/fairpr/blob/main/docs/benchmark/REPORT.md),
+a line cap caught 14.3% of the pull requests labelled spam or AI slop, and a
+file cap 3.6%.
+
+**Example**
+
+```toml title="cchk.toml"
+[pull_request]
+max_changed_lines = 800
+ai_max_changed_lines = 400
+```
+
+```console
+$ commit-check --pr-files origin/main...HEAD
+✖ Pull request rejected by Commit Check · 1 check failed
+
+✖ CC505 max-changed-lines failed: 643 lines
+  AI-assisted pull requests may change at most 400 lines
+  Suggest: Split it into smaller pull requests, or raise ai_max_changed_lines in the [pull_request] config
+  Docs:    https://commit-check.com/rules/#cc505
+```
+
+The same pull request also rewrote 5,000 lines of `uv.lock`; they are not
+counted.
+
+**Options**
+
+* `pull_request.max_changed_lines` — the most lines any pull request may add
+  and remove. `0` (the default) turns this cap off.
+* `pull_request.ai_max_changed_lines` — the most lines a pull request with an
+  AI-assisted or AI-authored commit may add and remove. `0` (the default)
+  turns this cap off.
 
 ## Agent config rules
 

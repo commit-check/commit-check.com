@@ -276,7 +276,7 @@ Used from a hook definition, with no config file anywhere in the repository:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.27.0
+    rev: v2.28.0
     hooks:
       - id: check-message
         args:
@@ -447,7 +447,7 @@ Action do not check signatures; see [Verified commits](guides/github-app.md#veri
 | `conventional_branch` | bool | true | Enforce Conventional Branch specification. |
 | `allow_branch_types` | list[str] | ["feature", "bugfix", "hotfix", "release", "chore", "feat", "fix", "build", "ci", "docs", "perf", "refactor", "style", "test", "ai", "claude", "codex", "copilot", "cursor", "agents", "dependabot", "renovate"] | Allowed branch types when `conventional_branch` is true. The default is a superset of the [Conventional Branch spec](https://conventionalbranch.org/): the spec's types (`feature`, `bugfix`, `hotfix`, `release`, `chore`, their aliases `feat` and `fix`, and the AI agent prefixes `ai`, `claude`, `codex`, `copilot`, `cursor`) plus the other Conventional Commit types (`build`, `ci`, `docs`, `perf`, `refactor`, `style`, `test`), `agents` (the prefix VS Code's Agents window uses) and bot prefixes (`dependabot`, `renovate`). For strict spec-only validation, set this option explicitly to the spec's types; [CC201](rules.md#cc201) has the full config. |
 | `require_description_grammar` | bool | false | Also hold the description after `<type>/` to the Conventional Branch grammar: lowercase letters and digits, words joined by single hyphens, dots only inside a word. Off by default, because bot branches such as `dependabot/npm_and_yarn/lodash-4.17.21` do not follow it. See [CC201](rules.md#cc201). |
-| `allow_branch_names` | list[str] | [] (empty list) | Additional standalone branch names allowed when conventional_branch is true (e.g., ["staging", "production"]). By default, main, master, develop, HEAD, PR-* and gh-readonly-queue/* (GitHub merge queue branches) are always allowed. |
+| `allow_branch_names` | list[str] | [] (empty list) | Additional standalone branch names allowed when conventional_branch is true (e.g., ["staging", "production"]). By default, main, master, develop, HEAD, PR-*, gh-readonly-queue/* (GitHub merge queue branches) and the release bots' release-please--branches--\*, changeset-release/\*, pre-commit-ci-update-config and create-pull-request/\* are always allowed. |
 | `require_rebase_target` | str | "" (no requirement) | Target branch for rebase requirement. If not set, no rebase validation is performed. |
 | `ignore_authors` | list[str] | [] (none ignored) | List of authors to ignore (i.e., always allow). |
 
@@ -501,7 +501,9 @@ Read by `--files`. See [Agent config rules](rules.md#agent-config-rules).
 | `issue_reference_pattern` | str | "" (the forms above) | A regex that replaces what counts as naming an issue, e.g. `"\\bPROJ-\\d+\\b"` for the Jira keys of one project. See [CC502](rules.md#cc502). |
 | `description_min_length` | int | 0 (rule off) | A pull request description checked with `--pr-body` must have at least this many characters of the author's own words. HTML comments, headings, task-list lines, rules (`---`) and empty bullets do not count, so an untouched template fails. See [CC503](rules.md#cc503). |
 | `max_changed_files` | int | 0 (rule off) | A pull request checked with `--pr-files` may change at most this many files, counted from the merge base as a forge's "Files changed" tab counts them. Run by the CLI and `commit-check-ci`. See [CC504](rules.md#cc504). |
-| `ai_max_changed_files` | int | 0 (rule off) | The same cap for a pull request with a commit an AI tool signed or authored, usually smaller; when both apply, the smaller wins. See [CC504](rules.md#cc504). |
+| `ai_max_changed_files` | int | 0 (rule off) | The same cap for a pull request with a commit that has an AI trailer, such as `Assisted-by: <tool>`, or an AI author, usually smaller; when both apply, the smaller wins. See [CC504](rules.md#cc504). |
+| `max_changed_lines` | int | 0 (rule off) | A pull request checked with `--pr-files` may add and remove at most this many lines in all, counted from the merge base. Lock files and binary files count nothing. Run by the CLI and `commit-check-ci`. See [CC505](rules.md#cc505). |
+| `ai_max_changed_lines` | int | 0 (rule off) | The same cap for a pull request with a commit that has an AI trailer, such as `Assisted-by: <tool>`, or an AI author, usually smaller; when both apply, the smaller wins. See [CC505](rules.md#cc505). |
 | `body_ai_attribution` | bool | false | GitHub App only. Check the pull request description against the AI rules (CC013 to CC016), and its AI declaration boxes when `ai_declaration_checkboxes` is set. The Action's `pr-body-ai-attribution` input does the same. See [AI-written pull requests](guides/github-app.md#ai-written-pull-requests). |
 | `ai_label` | bool or str | false | GitHub App only. Label a pull request an AI tool wrote any of: `true` for `ai-assisted`, or the label's name. Labels are only added, never removed. |
 
