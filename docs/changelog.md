@@ -55,12 +55,13 @@ page that documents it.
 
 ### Added
 
-* `max_changed_lines` and `ai_max_changed_lines` cap the lines a pull request changes, not counting lock files; `--pr-files` checks them with CC504. ([CC505](rules.md#cc505), [#770](https://github.com/commit-check/commit-check/pull/770))
+* `max_changed_lines` and `ai_max_changed_lines` cap the lines a pull request changes, not counting lock files; `--pr-files` checks them. ([CC505](rules.md#cc505), [#770](https://github.com/commit-check/commit-check/pull/770))
 
 ### Fixed
 
 * Branches opened by release-please, Changesets, pre-commit.ci and create-pull-request pass CC201 without `allow_branch_names`. ([CC201](rules.md#cc201), [#772](https://github.com/commit-check/commit-check/pull/772))
 * CC013 on an `Assisted-by:` line says where to disclose AI use, not only to remove the line. ([CC013](rules.md#cc013), [#773](https://github.com/commit-check/commit-check/pull/773))
+* `Assisted-by: none` no longer puts a pull request under the AI caps of CC504 and CC505. ([CC504](rules.md#cc504), [#774](https://github.com/commit-check/commit-check/pull/774))
 
 ## v2.27.0 (2026-12-10) { #v2270 }
 
