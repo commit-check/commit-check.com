@@ -475,6 +475,7 @@ Commits (see [Checking AI attribution and nothing else](#checking-ai-attribution
 | [Linux kernel](https://docs.kernel.org/process/coding-assistants.html) | Every commit signed off by a person; an AI never signs off | `ai_attribution = "disclose"`, `require_signed_off_by = true`, top-level `warn = ["ai_disclosure"]` |
 | Nextcloud | `Assisted-by: AGENT_NAME:MODEL_VERSION` on AI-assisted commits; an AI never signs off | `ai_attribution = "disclose"`, `ai_disclosure_pattern = '^[^:\s]+:\S+'` |
 | [pip](https://github.com/pypa/pip/blob/main/AI_POLICY.md), [attrs](https://github.com/python-attrs/attrs/blob/main/.github/AI_POLICY.md) | No AI co-author; disclosure not required | `ai_attribution = "disclose"`, top-level `warn = ["ai_disclosure"]` |
+| [Go](https://go.dev/blog/llm-era) | No AI co-author; disclosure not required; a `package: summary` subject | `ai_attribution = "disclose"`, top-level `warn = ["ai_disclosure"]`, `message_pattern` ([in full](#go)) |
 | Fedora, FluxCD | Disclose with `Assisted-by:` | `ai_attribution = "disclose"`, `ai_disclosure_trailers = ["Assisted-by"]` |
 
 The Nextcloud recipe, in full:
@@ -502,6 +503,94 @@ message_pattern = '(?ms).*^Assisted-by:[ \t]*\S'
 `message_pattern` replaces the Conventional Commits check, so this recipe
 cannot be combined with `conventional_commits = true`. A commit with no
 `Assisted-by:` line fails CC001; `Assisted-by: none` passes.
+
+### Following Go's AI policy { #go }
+
+In December 2026 the Go team published
+[its rules for contributions made with AI tools](https://go.dev/blog/llm-era).
+Go itself reviews changes in Gerrit. A project on GitHub that adopts the same
+rules can check the parts that show up in commits and pull requests:
+
+| Go's policy | What checks it |
+|---|---|
+| AI tools must not be listed as co-authors: only people can be accountable, and only people sign the CLA | [CC015](../rules.md#cc015) fails an AI `Co-authored-by:` line, [CC016](../rules.md#cc016) an AI sign-off, [CC017](../rules.md#cc017) an AI tool as the commit author |
+| Contributors do not have to disclose AI use | [CC014](../rules.md#cc014) set to warn: an undisclosed tool is reported but does not fail the run |
+| A concise summary at the top, in Go's `package: summary` form | [CC001](../rules.md#cc001) with `message_pattern`, and [CC004](../rules.md#cc004)'s 80-character limit |
+| New contributors confirm they follow the policy (Go is still considering this) | [CC501](../rules.md#cc501) on a box in the pull request template |
+
+```toml title="cchk.toml"
+# Go does not ask contributors to disclose AI use.
+warn = ["ai_disclosure"]
+
+[commit]
+# No AI co-author, sign-off or author.
+ai_attribution = "disclose"
+# The package, then a short summary: "net/http: reject empty Host headers".
+# Subjects git writes itself (merge, revert, fixup) pass as they are.
+message_pattern = '^(\[[^]]+\] )?[\w./{}*-]+(, [\w./{}*-]+)*: \S|^(Merge |Revert "|Reapply "|(fixup|squash|amend)! )'
+# Dependency bots write "Bump ...", with no package.
+ignore_authors = ["dependabot[bot]", "renovate[bot]"]
+
+[pull_request]
+ai_declaration_checkboxes = ["I have reviewed every line of this change"]
+```
+
+```markdown title=".github/pull_request_template.md"
+- [ ] I have reviewed every line of this change and can explain it.
+```
+
+`net/http, net/url: reject empty hosts` and a backport's
+`[release-branch.go1.25] net/http: reject empty hosts` pass the pattern;
+`Fix the bug in http` fails CC001. A commit that lists the tool as a co-author
+fails CC015:
+
+```text
+✖ Commit rejected by Commit Check · 1 check failed
+
+▲ CC014 ai-disclosure warning: Co-authored-by: Claude <noreply@anthropic.com>
+  AI assistance is not disclosed with Assisted-by or Generated-by — detected: Claude Code
+  Suggest: Disclose the tool with "Assisted-by: Claude"
+  Docs:    https://commit-check.com/rules/#cc014
+  This rule is set to warn in the config; it does not fail the run.
+
+✖ CC015 ai-co-author failed: Co-authored-by: Claude <noreply@anthropic.com>
+  An AI tool is credited as a co-author: Claude Code
+  Suggest: Use "Assisted-by: Claude" in place of the co-author line
+  Docs:    https://commit-check.com/rules/#cc015
+
+⚠ warnings (not enforced): ai-disclosure
+```
+
+In the [Action](github-actions.md), turn on the description check for the
+box, and turn off the branch check, since Go has no branch naming rule:
+
+```yaml title=".github/workflows/commit-check.yml"
+name: Commit Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  commit-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: commit-check/commit-check-action@v2
+        with:
+          message: true
+          branch: false
+          pr-body-ai-attribution: true
+```
+
+The rest of the policy is for reviewers to judge: self-review, being able to
+explain every changed line, saying why a bug fix matters, and marking rough
+drafts as such.
 
 ### Exempting automation
 
