@@ -47,7 +47,7 @@ allow_merge_commits = true
 allow_wip_commits = false
 require_signed_off_by = false
 # Bypass checks for bot/automation authors and co-authors:
-ignore_authors = ["dependabot[bot]", "renovate[bot]", "Copilot", "copilot-swe-agent[bot]"]
+ignore_authors = ["dependabot[bot]", "renovate[bot]", "copilot-swe-agent[bot]"]
 
 [branch]
 # https://conventionalbranch.org
