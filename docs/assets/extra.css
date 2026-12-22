@@ -36,7 +36,8 @@
   --sumi-line-2: #c9d3da;
   --sumi-link: var(--cc-link);
   --sumi-link-hover: #0f5570;
-  /* Opaque: a see-through white turns grey over the landing page's Ink bands. */
+  /* Opaque in both schemes: a see-through header changes colour over the
+     landing page's bands. */
   --sumi-header-bg: #ffffff;
   --sumi-code-bg: #f6f8f9;
   --sumi-code-head: #eef2f4;
@@ -68,17 +69,31 @@
   --sumi-line-2: #2e4252;
   --sumi-link: var(--cc-brand-light);
   --sumi-link-hover: #7fc6e6;
-  --sumi-header-bg: rgba(11, 22, 32, 0.9);
+  --sumi-header-bg: #0b1620;
   --sumi-code-bg: #0b1620;
   --sumi-code-head: #13212c;
   --sumi-code-inline: #13212c;
 }
 
 /* Page frame ---------------------------------------------------------------- */
-/* The landing page is laid out for a 1220px column; its header and footer
-   stay aligned to it. */
-html:has(.cc-landing) {
+/* The landing page is laid out for a 1220px column, and its header and footer
+   line up with it. The other pages without a sidebar, the blog and the 404
+   page, use the same frame, so the logo stays put between them. */
+html[data-chrome="narrow"],
+html:has(.sumi-404) {
   --cc-page-w: 1220px;
+}
+
+@media (min-width: 921px) {
+  /* Sumi sets these to 1200px with 28px of padding. */
+  html[data-chrome="narrow"] :is(.sumi-header-inner, .sumi-footer-inner, .sumi-footer-links) {
+    max-width: var(--cc-page-w);
+    padding-inline: 20px;
+  }
+
+  html[data-chrome="narrow"] .sumi-footer-links::after {
+    inset-inline: 20px;
+  }
 }
 
 .sumi-header-inner,
@@ -195,4 +210,15 @@ body {
 
 .sumi-prose .tabbed-labels > label {
   white-space: normal;
+}
+
+/* Screenshots --------------------------------------------------------------
+   GitHub's own light interface, framed so its white edge shows on a white
+   page and it reads as a picture on a dark one. */
+.sumi-prose img.cc-shot {
+  display: block;
+  height: auto;
+  margin: 1.5em 0;
+  border: 1px solid var(--sumi-line-2);
+  border-radius: 10px;
 }
