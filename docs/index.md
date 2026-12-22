@@ -101,7 +101,8 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 
 <section class="cc-band cc-paths" id="where-it-runs" aria-labelledby="cc-paths-title">
 <div class="cc-wrap">
-<header class="cc-head cc-head--center">
+<div class="cc-paths__top">
+<header class="cc-head">
 <p class="cc-eyebrow">Where it runs</p>
 <h2 id="cc-paths-title" class="cc-h2">One config file. <span class="cc-soft">Five places to enforce it.</span></h2>
 <p class="cc-sub">Pick the entry point that matches how your team works. Every one reads the same <code>cchk.toml</code> and reports the same rule IDs — start with one, add the rest later.</p>
@@ -114,7 +115,8 @@ subject_max_length   = <span class="cc-t-num">80</span>
 <span class="cc-t-blue">[branch]</span>
 conventional_branch  = <span class="cc-t-pass">true</span></div>
 </div>
-<svg class="cc-fan" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"><path d="M500 0C500 36 100 28 100 64"/><path d="M500 0C500 36 300 28 300 64"/><path class="cc-fan__main" d="M500 0V64"/><path d="M500 0C500 36 700 28 700 64"/><path d="M500 0C500 36 900 28 900 64"/></g></svg>
+</div>
+<svg class="cc-fan" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"><path d="M805 0C805 36 93 28 93 64"/><path d="M805 0C805 36 297 28 297 64"/><path class="cc-fan__main" d="M805 0C805 36 500 28 500 64"/><path d="M805 0C805 36 703 28 703 64"/><path d="M805 0C805 36 907 28 907 64"/></g></svg>
 <ul class="cc-surfaces">
 <li><a class="cc-surface" href="getting-started/">
 <span class="cc-surface__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4.5 4.5L5 16M12 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -165,7 +167,7 @@ conventional_branch  = <span class="cc-t-pass">true</span></div>
 
 <section class="cc-band cc-band--ink cc-action" id="github-action" aria-labelledby="cc-action-title">
 <div class="cc-wrap">
-<header class="cc-head cc-head--center">
+<header class="cc-head">
 <p class="cc-eyebrow">commit-check-action</p>
 <h2 id="cc-action-title" class="cc-h2">Every pull request, <span class="cc-soft">checked and explained.</span></h2>
 <p class="cc-sub">The Action reports where your reviewers already look — a PR comment, the job summary, annotations on the run — and exposes a JSON result the next step can gate on.</p>
@@ -226,6 +228,13 @@ conventional_branch  = <span class="cc-t-pass">true</span></div>
 </div>
 <p class="cc-event" data-on="2500"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1v4M8 11v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>alex</b> force-pushed <code>feature/add-login</code>, rewording 2 commits</span></p>
 <p class="cc-note" data-on="4300">The same comment was updated. No new comment, no noise in the thread.</p>
+<div data-from="3600">
+<div class="cc-mergebox" data-on="4900">
+<p><i class="cc-st cc-st--pass" aria-hidden="true"></i><span><b>All checks have passed</b>2 successful checks</span></p>
+<p><i class="cc-st cc-st--pass" aria-hidden="true"></i><span><b>No conflicts with base branch</b>Merging can be performed automatically.</span></p>
+<p><span class="cc-mergebtn cc-mergebtn--ready">Merge pull request</span></p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -415,6 +424,8 @@ conventional_branch  = <span class="cc-t-pass">true</span></div>
 
 <h2 class="cc-h2" id="questions">Questions</h2>
 
+<div class="cc-faq__list" markdown>
+
 ??? question "Does it read my source code?"
 
     No. The CLI validates commit metadata and never opens your files. The
@@ -445,7 +456,7 @@ conventional_branch  = <span class="cc-t-pass">true</span></div>
     if the hosted App ever stops, the [GitHub Action](guides/github-actions.md)
     reads the same config and reports the same rule IDs.
 
-
+</div>
 </div>
 </div>
 
