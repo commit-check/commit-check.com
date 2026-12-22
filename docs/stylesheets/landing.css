@@ -258,12 +258,6 @@
   max-width: 760px;
 }
 
-.cc-head--center {
-  align-items: center;
-  margin-inline: auto;
-  text-align: center;
-}
-
 .cc-head--split {
   flex-direction: row;
   flex-wrap: wrap;
@@ -849,14 +843,41 @@
 
 /* ------------------------------------------------------ where it runs -- */
 
+/* The file sits beside the heading, over the last two of the five cards
+   below, and the lines to the cards leave from its lower edge. */
+.cc-paths__top {
+  display: grid;
+  gap: 40px;
+}
+
+@media screen and (min-width: 960px) {
+  .cc-paths__top {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    align-items: end;
+  }
+
+  .cc-paths__top .cc-head {
+    grid-column: 1 / 4;
+    padding-right: 20px;
+  }
+
+  .cc-paths__top .cc-config {
+    grid-column: 4 / 6;
+  }
+}
+
 .md-typeset .cc-config {
-  width: min(380px, 100%);
-  margin: 52px auto 0;
   border-radius: 14px;
   overflow: hidden;
   background: var(--cc-ink);
   color: #d6e1e8;
   box-shadow: 0 16px 40px rgba(11, 22, 32, 0.18);
+}
+
+/* On the dark page only an edge tells the file from the ground. */
+[data-theme="dark"] .md-typeset .cc-config {
+  box-shadow: 0 0 0 1px var(--cc-line);
 }
 
 .md-typeset .cc-config__bar {
@@ -1027,7 +1048,6 @@
 
 .md-typeset .cc-more-link {
   margin-top: 28px;
-  text-align: center;
   font-size: 15px;
   font-weight: 600;
 }
@@ -1074,9 +1094,9 @@
 .cc-demo {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 22px;
-  margin-top: 52px;
+  margin-top: 40px;
 }
 
 .cc-demo:not(.is-ready) .cc-tabs {
@@ -1085,11 +1105,11 @@
 
 .cc-tabs {
   display: flex;
-  justify-content: center;
   gap: 10px;
   max-width: 100%;
   overflow-x: auto;
-  padding: 2px;
+  margin: -2px 0 -2px -4px;
+  padding: 4px;
   scrollbar-width: none;
 }
 
@@ -1134,7 +1154,6 @@
 .cc-panel {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 20px;
   width: 100%;
 }
@@ -1158,7 +1177,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  text-align: center;
   font-size: 14px;
   color: #9db0be;
 }
@@ -1188,7 +1206,6 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1000px;
   border-radius: 14px;
   overflow: hidden;
   background: #ffffff;
@@ -1202,7 +1219,7 @@
 /* As tall as the tallest panel, so the page below does not move when the
    tabs cycle or the report in the comment turns from failed to passed. */
 .cc-demo.is-ready .cc-window {
-  min-height: 722px;
+  min-height: 742px;
 }
 
 .cc-window .cc-dim {
@@ -1644,6 +1661,35 @@
   color: #176b89;
 }
 
+/* What GitHub shows once the check passes: the way is clear to merge. Its
+   space is taken as soon as the shorter, passed report is on screen, so on a
+   phone the page below stays where it was. */
+.cc-mergebox {
+  margin-left: 50px;
+  border: 1px solid #d3dce2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--w-muted);
+  font-size: 13px;
+}
+
+.md-typeset .cc-mergebox > p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+}
+
+.md-typeset .cc-mergebox > p + p {
+  border-top: 1px solid var(--w-line);
+}
+
+.cc-mergebox b {
+  display: block;
+  font-size: 14px;
+  color: var(--w-text);
+}
+
 /* job-summary */
 .cc-run {
   display: flex;
@@ -1971,9 +2017,7 @@
 .cc-action__more {
   display: grid;
   gap: 24px;
-  width: 100%;
-  max-width: 1080px;
-  margin: 56px auto 0;
+  margin-top: 56px;
 }
 
 @media screen and (min-width: 900px) {
@@ -2049,7 +2093,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  padding: 6px 4px 0;
+  padding-top: 6px;
   font-size: 15px;
   font-weight: 600;
 }
@@ -2161,14 +2205,23 @@
   padding-bottom: 96px;
 }
 
-.md-typeset .cc-faq .cc-wrap {
-  max-width: 820px;
-}
-
 .md-typeset .cc-faq .cc-h2 {
   margin: 0 0 28px;
   padding-top: 0;
   border-top: 0;
+}
+
+/* The questions take the last two of the three columns the plans above use. */
+@media screen and (min-width: 960px) {
+  .md-typeset .cc-faq .cc-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cc-faq__list {
+    grid-column: 2 / 4;
+  }
 }
 
 /* A plain list of questions between hairlines, not a stack of boxes. */
@@ -2183,7 +2236,7 @@
   font-size: 15.5px;
 }
 
-.md-typeset .cc-faq h2 + details {
+.md-typeset .cc-faq__list > details:first-child {
   border-top: 1px solid var(--cc-hair);
 }
 
@@ -2374,15 +2427,9 @@
     font-size: 16px;
   }
 
-  .cc-head--center {
-    align-items: flex-start;
-    text-align: left;
-  }
-
   /* The demo keeps its story on a phone, with the chrome pared back: no
      sidebar, no avatar, and the tab strip scrolls sideways. */
   .cc-tabs {
-    justify-content: flex-start;
     width: calc(100% + 32px);
     margin-inline: -16px;
     padding-inline: 16px;
@@ -2393,17 +2440,17 @@
     font-size: 13px;
   }
 
-  .md-typeset .cc-caption {
-    text-align: left;
-    align-self: stretch;
-  }
-
   .md-typeset .cc-caption strong {
     font-size: 16px;
   }
 
   .cc-demo.is-ready .cc-window {
     min-height: 640px;
+  }
+
+  /* Room for the failed and the passed report alike: neither moves the page. */
+  .cc-demo.is-ready #cc-panel-comments .cc-window {
+    min-height: 720px;
   }
 
   .cc-pr {
@@ -2440,7 +2487,8 @@
   }
 
   .md-typeset .cc-event,
-  .md-typeset .cc-note {
+  .md-typeset .cc-note,
+  .cc-mergebox {
     margin-left: 0;
   }
 
@@ -2479,6 +2527,18 @@
 
   .cc-sitemap__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 539px) {
+  .cc-demo.is-ready #cc-panel-comments .cc-window {
+    min-height: 820px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .cc-demo.is-ready #cc-panel-comments .cc-window {
+    min-height: 902px;
   }
 }
 
