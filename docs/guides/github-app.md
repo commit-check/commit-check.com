@@ -36,17 +36,23 @@ checked, and the older ones get one neutral "not checked" result) on the Checks 
 merge box. (Tag pushes and branch deletions carry nothing to check; commits by
 bots are skipped, except for AI coding agents that commit as an app, and squash
 mode checks a pull request as one message — both
-[below](#bots-re-runs-and-commits-checked-twice).) The result reads the same
-way everywhere:
+[below](#bots-re-runs-and-commits-checked-twice).)
+
+![The merge box of a pull request: Commit Check failed, and the line says that the commit message failed, 1 of 4 checks.](../assets/screenshots/app-merge-box.png){ .cc-shot width=677 height=228 loading=lazy }
+
+The result reads the same way everywhere:
 
 - a one-line verdict — `All 4 checks passed`, or `Commit message and branch failed (2 of 4 checks)`;
-- for a failure, a table of what failed, the value that failed and the rule
-  ID, linked to the [rule reference](../rules.md);
+- one line for each thing checked, with its result;
+- for a failure, a diff of the value that failed and what to write instead,
+  and the rule IDs, linked to the [rule reference](../rules.md);
 - **How to fix**: the rule's own explanation and suggestion;
 - the full listing of everything that was checked, folded away;
 - the version of the rule engine that produced it.
 
 **Details** on the check opens that report; nothing lives on any other site.
+
+![The report of a failed check: the commit message failed and the other three checks passed, then a diff of the message, the rule IDs, and How to fix.](../assets/screenshots/app-report.png){ .cc-shot width=668 height=452 loading=lazy }
 
 ### Which rules
 
