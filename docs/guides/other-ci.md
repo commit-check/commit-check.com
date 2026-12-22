@@ -217,7 +217,7 @@ pipelines:
           clone:
             depth: full
           script:
-            - pipe: commit-check/commit-check:2.28.0
+            - pipe: commit-check/commit-check:2.29.0
 ```
 
 The pipe runs `commit-check-ci` from the commit-check release of the same
@@ -249,7 +249,7 @@ Each check is a variable, with the same defaults as the
 | `PR_BODY_AI_ATTRIBUTION` | `false` | The description, against the AI attribution rules. |
 
 ```yaml
-            - pipe: commit-check/commit-check:2.28.0
+            - pipe: commit-check/commit-check:2.29.0
               variables:
                 AUTHOR_EMAIL: 'true'
                 BRANCH: 'false'
@@ -291,7 +291,7 @@ with the **Pull requests: Read** scope, store it as a secured repository
 variable named `BITBUCKET_ACCESS_TOKEN`, and switch the two checks on:
 
 ```yaml
-            - pipe: commit-check/commit-check:2.28.0
+            - pipe: commit-check/commit-check:2.29.0
               variables:
                 PR_TITLE: 'true'
                 PR_BODY_AI_ATTRIBUTION: 'true'
@@ -377,12 +377,11 @@ example below handles both:
   has no branch to report. `commit-check --branch` reads the name from the
   CI's own variables instead, the pull request's source branch first, so the
   job calls it as is.
-- **A pull request has more than one commit.** `--rev` checks one commit, so
-  the job loops over the commits the pull request adds, as in
-  [Checking a range of commits](../example.md#checking-a-range-of-commits).
-  The loop needs the history those commits sit on, so the example turns
-  shallow cloning off. If the range cannot be read, the job fails rather than
-  passing with nothing checked.
+- **A pull request has more than one commit.** The job gives `--rev` the
+  [range of commits](../example.md#checking-a-range-of-commits) the pull
+  request adds. That needs the history those commits sit on, so the example
+  turns shallow cloning off. If the range cannot be read, the job fails rather
+  than passing with nothing checked.
 
 ```yaml title="azure-pipelines.yml"
 trigger: none
@@ -404,13 +403,7 @@ steps:
     displayName: Install Commit Check
   - script: commit-check --branch
     displayName: Check the branch name
-  - script: |
-      shas=$(git rev-list HEAD^1..HEAD^2) || exit 1
-      status=0
-      for sha in $shas; do
-        commit-check --message --rev "$sha" --compact || status=1
-      done
-      exit $status
+  - script: commit-check --message --rev HEAD^1..HEAD^2
     displayName: Check the commit messages
 ```
 

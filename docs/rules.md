@@ -892,12 +892,29 @@ suggestion is to set `user.name` and `user.email` to your own and to unset
 `author.name`, `author.email`, `GIT_AUTHOR_NAME` and `GIT_AUTHOR_EMAIL` if a
 tool set them. All four outrank `user.name` and `user.email`.
 
+**Letting a tool commit as itself**
+
+GitHub Copilot's cloud agent commits under its own name. To accept its
+commits and keep every other rule on them, name the tool:
+
+```toml title="cchk.toml"
+[commit]
+ai_attribution = "disclose"
+allow_ai_authors = ["Copilot"]
+```
+
+The author already says which tool wrote the commit, so CC014 asks for no
+trailer. Another tool's co-author line still fails, and so does a sign-off by
+any tool. `"forbid"` does not read this setting.
+
 **Options**
 
 * `commit.ai_attribution` — set to `"forbid"`, `"disclose"` or `"require"` to
   enable this rule.
-* `commit.ignore_authors` — authors listed here are skipped, for a bot you
-  trust to commit on its own.
+* `commit.allow_ai_authors` — AI tools that may author commits under
+  `"disclose"` and `"require"`.
+* `commit.ignore_authors` — authors listed here skip every commit rule, for a
+  bot you trust to commit on its own.
 * Top-level `warn = ["ai_author"]` reports the rule without failing the run.
 
 ### body-max-line-length (CC018) { #cc018 }
