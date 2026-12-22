@@ -48,6 +48,8 @@ revision.
     $ commit-check -m --rev 1a2b3c4
     ```
 
+    A range checks [every commit in it](#checking-a-range-of-commits).
+
     A revision and a message file would name two different subjects for the
     same checks, so passing both is rejected; stdin is likewise not consulted
     while `--rev` is set.
@@ -187,7 +189,7 @@ pushed:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.28.0
+    rev: v2.29.0
     hooks:
       - id: check-no-force-push
         stages: [pre-push]
@@ -271,36 +273,45 @@ runner.
 
 ### Checking a range of commits
 
-`--rev` makes each commit addressable without checking it out or piping its
-message, and it is the only way the author checks apply to the commit rather
-than to the local config:
-
-```bash title="check-recent.sh"
-#!/usr/bin/env bash
-# Check the last N commits; exits non-zero if any fail.
-
-# Resolved before the loop rather than inside it: an unreadable range or a
-# directory that is not a repository would otherwise expand to nothing, and
-# a loop that never runs would report success.
-shas=$(git rev-list -n "${1:-10}" HEAD) || exit 1
-
-status=0
-for sha in $shas; do
-  if ! commit-check -m --author-name --author-email --rev "$sha" --compact; then
-    echo "  ↑ $sha"
-    status=1
-  fi
-done
-exit $status
-```
-
-On a `pull_request` checkout the same loop covers exactly the commits the PR
-adds — `HEAD` is GitHub's synthetic merge commit, whose first parent is the
-base branch and second the PR branch:
+Give `--rev` a range to check every commit a branch adds:
 
 ```console
-$ git rev-list HEAD^1..HEAD^2
+$ commit-check -m -b --rev origin/main..HEAD
+✖ Commit rejected by Commit Check · 1 check failed
+
+d9a0007 updated the parser
+✖ CC001 message failed: updated the parser
+  The commit message should follow Conventional Commits. See https://www.conventionalcommits.org
+  Suggest: Use <type>(<scope>): <description>, where <type> is one of: feat, fix, docs, style, refactor, test, chore, perf, build, ci, revert
+  Docs:    https://commit-check.com/rules/#cc001
 ```
+
+The message, author and file checks run on each commit, and the author checks
+read the author it records, not the local git config. The branch is checked
+once. `HEAD~10..HEAD` checks the last ten commits on a branch without merges.
+
+With `--format json`, `commits` lists each commit's `sha`, `subject`, `status`
+and `checks`:
+
+```console
+$ commit-check -m --rev origin/main..HEAD --format json | jq -c '.commits[] | {subject, status}'
+{"subject":"feat: add the parser","status":"pass"}
+{"subject":"updated the parser","status":"fail"}
+```
+
+A range that cannot be read in full exits `2`: a revision that is missing or
+unknown, or a shallow clone that stops inside the range. An empty range exits
+`0` and says that nothing was checked.
+
+On a `pull_request` checkout in GitHub Actions, `HEAD` is a merge commit GitHub
+makes: its first parent is the base branch and its second the pull request.
+This range is exactly the commits the pull request adds, without that merge:
+
+```console
+$ commit-check -m --rev HEAD^1..HEAD^2
+```
+
+Ranges need Commit Check 2.29.0. Before that, run `--rev` once per commit.
 
 ### When a check is skipped
 

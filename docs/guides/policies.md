@@ -96,6 +96,8 @@ ignore_authors = ["dependabot[bot]", "renovate[bot]"]
 ```
 
 `ignore_authors` matches the commit author and any `Co-authored-by:` trailers.
+The [AI rules](#ai-attribution) skip only on the author, so a co-author line
+does not turn them off.
 
 ## AI attribution
 
@@ -390,6 +392,22 @@ commit that says nothing:
 
 `Assisted-by: none` on a commit that does show an AI tool fails too. Bots
 write no disclosure, so list them in `ignore_authors`.
+
+### Letting a tool commit as itself
+
+Every policy but `"ignore"` rejects a commit an AI tool authors
+([CC017](../rules.md#cc017)). GitHub Copilot's cloud agent commits under its own
+name. A project that uses it names the tool, and every other rule still checks
+its commits:
+
+```toml title="cchk.toml"
+[commit]
+ai_attribution = "disclose"
+allow_ai_authors = ["Copilot"]
+```
+
+This needs Commit Check 2.29.0. An earlier version ignores the setting and
+still rejects the commit.
 
 ### Choosing the format
 

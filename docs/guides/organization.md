@@ -104,11 +104,12 @@ stderr and ignored.
     If the parent config is unreachable — a network blip, a renamed file, a
     private repository — Commit Check falls back to the local config, with a
     one-line notice on stderr, rather than failing the build. This keeps CI green during an outage, but it
-    also means a typo in `inherit_from` is easy to miss. Verify the merged
-    result when you first set it up:
+    also means a typo in `inherit_from` is easy to miss. Check that the
+    [merged result](../configuration.md#printing-the-config-in-force) names the
+    parent config when you first set it up:
 
     ```console
-    $ commit-check --message --format json
+    $ commit-check --print-config | jq '.sources, .notices'
     ```
 
 ## Rolling it out

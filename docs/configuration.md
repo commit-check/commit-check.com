@@ -276,7 +276,7 @@ Used from a hook definition, with no config file anywhere in the repository:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/commit-check/commit-check
-    rev: v2.28.0
+    rev: v2.29.0
     hooks:
       - id: check-message
         args:
@@ -338,6 +338,7 @@ The full mapping between the three forms:
 | `ai_attribution = "forbid"` | `CCHK_AI_ATTRIBUTION=forbid` | `--ai-attribution=forbid` |
 | `ai_disclosure_trailers = ["Assisted-by"]` | `CCHK_AI_DISCLOSURE_TRAILERS=Assisted-by` | `--ai-disclosure-trailers=Assisted-by` |
 | `ai_disclosure_pattern = '^\S+/\S+$'` | `CCHK_AI_DISCLOSURE_PATTERN=^\S+/\S+$` | `--ai-disclosure-pattern='^\S+/\S+$'` |
+| `allow_ai_authors = ["Copilot"]` | `CCHK_ALLOW_AI_AUTHORS=Copilot,Claude` | `--allow-ai-authors=Copilot,Claude` |
 | `ignore_authors = ["bot"]` (in branch section) | `CCHK_BRANCH_IGNORE_AUTHORS=bot,user` | `--branch-ignore-authors=bot,user` |
 | `regex = "^v\\d+\\.\\d+\\.\\d+$"` (in tag section) | `CCHK_TAG_REGEX=^v\\d+\\.\\d+\\.\\d+$` | `--tag-regex=^v\\d+\\.\\d+\\.\\d+$` |
 | `max_size = "5MB"` (in files section) | `CCHK_FILES_MAX_SIZE=5MB` | `--files-max-size=5MB` |
@@ -364,6 +365,28 @@ $ commit-check --message --subject-max-length=50
 The limit applied is 50 — the flag beats the environment, which beats the file.
 Nothing warns about the values that lost, which is worth remembering when a
 setting in the file appears to have no effect.
+
+## Printing the config in force
+
+With an inherited config, environment variables and flags, no single file shows
+the whole policy. `--print-config` prints it as JSON and checks nothing:
+
+```console
+$ commit-check --print-config | jq '.sources'
+{
+  "commit.subject_imperative": "github:my-org/.github:cchk.toml",
+  "commit.subject_max_length": "cchk.toml"
+}
+```
+
+| Key | What it holds |
+|---|---|
+| `settings` | Every setting and its value |
+| `sources` | What set each one: a file, the parent config, a variable or a flag. A setting not listed is at its default |
+| `notices` | Settings that are not in force, such as a misspelt key or a parent config that could not be loaded |
+| `rules` | The rules that can run, with their severity and message |
+
+An invalid config exits `2`, as in any other run.
 
 ## Every option
 
@@ -426,13 +449,14 @@ These two sit above every section, at the top of the file.
 | `allow_wip_commits` | bool | true | Allow work-in-progress commits (e.g., "WIP: <commit message>"). |
 | `require_body` | bool | false | Require a body in the commit message. |
 | `body_max_line_length` | int | 0 | Maximum length of a body line. Lines with a URL, a single word with no space (a path, a hash) and the trailer block are not counted, and commits by `dependabot[bot]` and `renovate[bot]` skip it. `0` turns the check off — see [CC018](rules.md#cc018). |
-| `ignore_authors` | list[str] | [] (none ignored) | List of commit authors **or co-authors** (`Co-authored-by:` lines, in any letter case) to bypass all commit checks. Useful for bots (e.g., `"dependabot[bot]"`, `"coderabbitai[bot]"`). |
+| `ignore_authors` | list[str] | [] (none ignored) | List of commit authors **or co-authors** (`Co-authored-by:` lines, in any letter case) to bypass all commit checks. Useful for bots (e.g., `"dependabot[bot]"`, `"coderabbitai[bot]"`). The AI rules (CC013 to CC017) and the pull request description rules (CC501 to CC503) skip only on the author, so a co-author line does not turn them off. |
 | `author_email_pattern` | str | `^.+@.+$` | Custom regex for the author email check. When empty, the built-in default pattern is used. This option only takes effect when the author_email check is enabled (`-e` / `--author-email`). |
 | `author_name_pattern` | str | "" (built-in default) | Custom regex for the author name check. When empty, the built-in default pattern is used (it is not disabled). This option only takes effect when the author_name check is enabled (`-n` / `--author-name`). |
 | `require_signed_off_by` | bool | false | Require "Signed-off-by" line in the commit message footer. |
 | `ai_attribution` | str | "ignore" | AI attribution policy. `"forbid"` rejects any commit carrying AI attribution — a co-author or sign-off line naming a known tool, a disclosure trailer, a vendor mark ([CC013](rules.md#cc013)). `"disclose"` accepts AI assistance that is disclosed with one of `ai_disclosure_trailers` ([CC014](rules.md#cc014)) and rejects the tool as a co-author ([CC015](rules.md#cc015)) or as a sign-off ([CC016](rules.md#cc016)). `"require"` is `"disclose"` with a disclosure on every commit: `Assisted-by: none` when no AI tool helped; merge, revert and fixup commits are not asked. Add bots such as `"dependabot[bot]"` to `ignore_authors` under `"require"`. `"ignore"` disables the check. Any other value is a configuration error. |
 | `ai_disclosure_trailers` | list[str] | ["Assisted-by", "Generated-by"] | The trailers that disclose AI assistance under `"disclose"` and `"require"`. The first one is what a correction is written with. Listing `Co-authored-by` says the project accepts the tool as a co-author, and CC015 then passes. `Signed-off-by` is refused: only a person can certify the DCO. |
 | `ai_disclosure_pattern` | str | "" (any value) | A regex the disclosure trailer's value must match under `"disclose"` and `"require"`, e.g. `'^\S+/\S+$'` for an `agent/model` format. Empty accepts any value, but a trailer with no value at all is reported whatever the pattern is. `Assisted-by: none` is accepted whatever the pattern is. |
+| `allow_ai_authors` | list[str] | [] (none allowed) | AI tools that may author commits under `"disclose"` and `"require"`, e.g. `["Copilot"]` for its cloud agent. An entry names the tool, whichever name it commits under; a name no known tool has is a configuration error. Every other rule still checks the commit. Not read under `"forbid"` — see [CC017](rules.md#cc017). |
 
 {.fields}
 

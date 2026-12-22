@@ -115,21 +115,18 @@ base=$(git merge-base HEAD origin/HEAD 2>/dev/null ||
 marker="$(git rev-parse --git-dir)/commit-check-stop"
 [ "$(cat "$marker" 2>/dev/null)" = "$(git rev-parse HEAD)" ] && exit 0
 
-report=""
-for sha in $(git rev-list --no-merges "$base"..HEAD); do
-  out=$(commit-check --message --rev "$sha" --compact 2>&1)
-  [ $? -eq 1 ] && report+="$(git log -1 --format='%h %s' "$sha")"$'\n'"$out"$'\n'
-done
-[ -z "$report" ] && exit 0
+report=$(commit-check --message --rev "$base..HEAD" --compact 2>&1)
+[ $? -eq 1 ] || exit 0
 
 git rev-parse HEAD >"$marker"
 jq -cn --arg r "Commit Check failed on these commits:
 $report
-Reword them so they pass, then finish." '{decision: "block", reason: $r}'
+Fix them so they pass, then finish." '{decision: "block", reason: $r}'
 ```
 
-Only a failed check (exit code 1) sends the agent back. A config error, a
-missing `commit-check` or a branch with no `origin` lets it finish, and the
+The script needs Commit Check 2.29.0, the first that takes a range. Only a
+failed check (exit code 1) sends the agent back. A config error, a missing or
+older `commit-check` or a branch with no `origin` lets it finish, and the
 pull request check below still applies. If the agent stops again without
 changing its commits, the hook lets it go.
 

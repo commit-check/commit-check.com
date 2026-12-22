@@ -11,6 +11,7 @@ page that documents it.
 
 | Version | What changed | Documented in |
 |---|---|---|
+| [2.29.0](#v2290) | One `--rev` range checks every commit of a branch; `--print-config` prints the rules in force; AI tools you name may author commits (opt-in) | [Checking a range of commits](example.md#checking-a-range-of-commits) · [Printing the config in force](configuration.md#printing-the-config-in-force) · [CC017](rules.md#cc017) |
 | [2.28.0](#v2280) | A pull request may change at most so many lines, lock files left out, with a smaller cap for AI-assisted ones (opt-in); release bots' branches pass the branch check | [CC505](rules.md#cc505) · [CC201](rules.md#cc201) |
 | [2.27.0](#v2270) | A pull request may change at most so many files, with a smaller cap for AI-assisted ones (opt-in); a merge with a reworded message is still a merge | [CC504](rules.md#cc504) · [CC006](rules.md#cc006) |
 | [2.26.0](#v2260) | A pull request description must name an issue or say enough (opt-in); `ai_attribution = "require"` asks every commit to declare AI use | [CC502](rules.md#cc502) · [CC503](rules.md#cc503) · [Asking every commit to answer](guides/policies.md#asking-every-commit-to-answer) |
@@ -50,6 +51,18 @@ page that documents it.
 | [2.6.0](#v260) | `--format json` and the Python API; `--compact`, `--no-banner` | [Command-line recipes](example.md#output-for-scripts-and-ci) |
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
+
+## v2.29.0 (2026-12-22) { #v2290 }
+
+### Added
+
+* `--rev` takes a range, such as `origin/main..HEAD`, and checks every commit in it. ([Checking a range of commits](example.md#checking-a-range-of-commits), [#787](https://github.com/commit-check/commit-check/pull/787))
+* `--print-config` prints the settings and rules in force as JSON, and what set each one. ([Printing the config in force](configuration.md#printing-the-config-in-force), [#788](https://github.com/commit-check/commit-check/pull/788))
+* `allow_ai_authors` names the AI tools that may author commits under `disclose` and `require`; the message Copilot opens a pull request with, `Initial plan`, is no longer held to CC001 and CC011. ([CC017](rules.md#cc017), [#786](https://github.com/commit-check/commit-check/pull/786))
+
+### Fixed
+
+* A `Co-authored-by:` line naming someone in `ignore_authors` no longer turns off the AI rules. ([Every option](configuration.md#every-option), [#785](https://github.com/commit-check/commit-check/pull/785))
 
 ## v2.28.0 (2026-12-15) { #v2280 }
 
