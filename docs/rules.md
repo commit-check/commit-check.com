@@ -905,7 +905,8 @@ allow_ai_authors = ["Copilot"]
 
 The author already says which tool wrote the commit, so CC014 asks for no
 trailer. Another tool's co-author line still fails, and so does a sign-off by
-any tool. `"forbid"` does not read this setting.
+any tool. `"forbid"` does not read this setting, and neither does a version
+before 2.29.0.
 
 **Options**
 

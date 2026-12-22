@@ -421,7 +421,7 @@ steps:
   [build validation branch policy](https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies#set-build-validation)
   on the target branch, and `System.PullRequest.SourceBranch` is only set for
   builds a branch policy started.
-- Add `--author-name --author-email` to the `commit-check` call in the loop
+- Add `--author-name --author-email` to the `commit-check --message` call
   to check each commit's author as well, and `--files` to check the files
   each commit adds (configured in the `[files]` and `[agent]` sections).
 - The branch check also covers `require_rebase_target` (CC202), which needs

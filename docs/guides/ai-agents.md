@@ -121,7 +121,7 @@ report=$(commit-check --message --rev "$base..HEAD" --compact 2>&1)
 git rev-parse HEAD >"$marker"
 jq -cn --arg r "Commit Check failed on these commits:
 $report
-Reword them so they pass, then finish." '{decision: "block", reason: $r}'
+Fix them so they pass, then finish." '{decision: "block", reason: $r}'
 ```
 
 The script needs Commit Check 2.29.0, the first that takes a range. Only a
