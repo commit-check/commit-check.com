@@ -1108,8 +1108,8 @@
   gap: 10px;
   max-width: 100%;
   overflow-x: auto;
-  margin-left: -2px;
-  padding: 2px;
+  margin: -2px 0 -2px -4px;
+  padding: 4px;
   scrollbar-width: none;
 }
 
@@ -2448,6 +2448,11 @@
     min-height: 640px;
   }
 
+  /* Room for the failed and the passed report alike: neither moves the page. */
+  .cc-demo.is-ready #cc-panel-comments .cc-window {
+    min-height: 720px;
+  }
+
   .cc-pr {
     padding: 14px 16px 0;
   }
@@ -2522,6 +2527,18 @@
 
   .cc-sitemap__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 539px) {
+  .cc-demo.is-ready #cc-panel-comments .cc-window {
+    min-height: 820px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .cc-demo.is-ready #cc-panel-comments .cc-window {
+    min-height: 902px;
   }
 }
 

@@ -116,7 +116,7 @@ subject_max_length   = <span class="cc-t-num">80</span>
 conventional_branch  = <span class="cc-t-pass">true</span></div>
 </div>
 </div>
-<svg class="cc-fan" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"><path d="M805 0C805 36 93 28 93 64"/><path d="M805 0C805 36 297 28 297 64"/><path class="cc-fan__main" d="M805 0C805 36 500 28 500 64"/><path d="M805 0C805 36 703 28 703 64"/><path d="M805 0C805 36 907 28 907 64"/></g></svg>
+<svg class="cc-fan" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"><path d="M805 0C805 36 93 28 93 64"/><path d="M805 0C805 36 297 28 297 64"/><path class="cc-fan__main" d="M805 0C805 37 500 30 500 53V64"/><path d="M805 0C805 36 703 28 703 64"/><path d="M805 0C805 36 907 28 907 64"/></g></svg>
 <ul class="cc-surfaces">
 <li><a class="cc-surface" href="getting-started/">
 <span class="cc-surface__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4.5 4.5L5 16M12 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -232,7 +232,7 @@ conventional_branch  = <span class="cc-t-pass">true</span></div>
 <div class="cc-mergebox" data-on="4900">
 <p><i class="cc-st cc-st--pass" aria-hidden="true"></i><span><b>All checks have passed</b>2 successful checks</span></p>
 <p><i class="cc-st cc-st--pass" aria-hidden="true"></i><span><b>No conflicts with base branch</b>Merging can be performed automatically.</span></p>
-<p><span class="cc-mergebtn cc-mergebtn--ready">Merge pull request</span></p>
+<p><span class="cc-mergebtn cc-mergebtn--ready">Squash and merge</span></p>
 </div>
 </div>
 </div>
