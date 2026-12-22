@@ -13,6 +13,7 @@
 {% endfor %}
 {% set button = config.theme.header_button %}
 {% set sumi = {
+  'repo_stars': repo_stars,
   'header_links': ns.links,
   'header_button': {'text': button.text, 'href': button.link, 'external': true},
 } %}

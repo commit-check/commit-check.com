@@ -52,7 +52,7 @@ The result reads the same way everywhere:
 
 **Details** on the check opens that report; nothing lives on any other site.
 
-![The report of a failed check: the commit message failed and the other three checks passed, then a diff of the message, the rule IDs, and How to fix.](../assets/screenshots/app-report.png){ .cc-shot width=668 height=452 loading=lazy }
+![The report of a failed check: the commit message failed and the other three checks passed, then a diff of the message, the rule IDs, and How to fix.](../assets/screenshots/app-report.png){ .cc-shot width=677 height=542 loading=lazy }
 
 ### Which rules
 
