@@ -119,7 +119,8 @@ be passed in. It does need extra permissions on the job:
 ```
 
 The comment says what failed and what to change, and later runs edit it in
-place:
+place. This one is from a workflow that also sets
+`pr-body-ai-attribution: true`, in a repository that forbids AI attribution:
 
 ![The Action's comment on a pull request: Commit Check failed, because the description has an AI footer that the project forbids.](../assets/screenshots/action-comment.png){ .cc-shot width=634 height=434 loading=lazy }
 
