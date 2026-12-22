@@ -398,6 +398,11 @@
   color: var(--cc-on-ink);
 }
 
+/* The theme's reset leaves a bare <code> on the browser's own monospace. */
+.md-typeset .cc-install code {
+  font-family: inherit;
+}
+
 .cc-install__sigil {
   color: var(--cc-on-ink-3);
 }
@@ -549,7 +554,8 @@
    terminal and a check run, which the reader knows as dark surfaces. */
 .cc-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  /* Wide enough for the transcript's longest line at full width. */
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   margin-top: 72px;
   border-radius: 16px;
   overflow: hidden;
@@ -576,13 +582,19 @@
 
 .md-typeset .cc-stage .cc-term__body {
   padding: 22px 26px 26px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 23px;
 }
 
 .md-typeset .cc-stage .cc-line {
   min-height: 23px;
   overflow-wrap: break-word;
+}
+
+/* On a narrower stage a line that wraps keeps its indent. */
+.md-typeset .cc-stage .cc-line:not(.cc-row) {
+  padding-left: 2ch;
+  text-indent: -2ch;
 }
 
 .md-typeset .cc-stage .cc-gap {
@@ -650,39 +662,55 @@
   line-height: 1.7;
 }
 
-/* The projects that run it, straight under the stage. */
+/* The projects that run it, straight under the stage: one row on a desktop,
+   each with its GitHub avatar. */
 .md-typeset .cc-trust {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 14px 40px;
-  padding: 44px 0 52px;
+  padding: 40px 0 52px;
 }
 
-.cc-trust span {
+.md-typeset .cc-trust__head {
+  display: flex;
+  justify-content: space-between;
   font-size: 13.5px;
   color: var(--cc-on-ink-3);
 }
 
-.md-typeset .cc-trust a {
-  font-family: var(--cc-display);
-  font-size: 20px;
+.md-typeset .cc-trust__head a {
   font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #7d92a1;
+  color: var(--cc-blue-soft);
+}
+
+.md-typeset ul.cc-trust__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 18px;
+}
+
+.md-typeset .cc-hero .cc-trust__list li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--cc-on-ink-2);
   text-decoration: none;
   transition: color 150ms;
 }
 
-.md-typeset .cc-trust a:hover {
+.md-typeset .cc-hero .cc-trust__list li a:hover {
   color: #ffffff;
 }
 
-.md-typeset .cc-trust a:last-child {
-  font-family: var(--sumi-font);
-  font-size: 14.5px;
-  letter-spacing: 0;
-  color: var(--cc-blue-soft);
+/* The avatars are drawn for a white ground, so they keep one on Ink. */
+.md-typeset .cc-trust__list img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #ffffff;
 }
 
 @media screen and (max-width: 959px) {
@@ -989,7 +1017,7 @@
 }
 
 .md-typeset .cc-surface__code {
-  padding: 8px;
+  padding: 8px 6px;
   border-radius: 7px;
   background: var(--cc-paper);
   font-family: var(--cc-mono);
@@ -2237,7 +2265,11 @@
   padding-top: 56px;
   padding-bottom: 48px;
   background: #081119;
-  border-top: 1px solid #16242f;
+}
+
+/* Between two Ink bands the hairline is dark in either scheme. */
+.md-typeset .cc-band + .cc-sitemap {
+  border-top-color: #16242f;
 }
 
 .cc-sitemap__grid {
@@ -2313,16 +2345,12 @@
   }
 
   .md-typeset .cc-trust {
-    gap: 10px 24px;
     padding: 32px 0 40px;
   }
 
-  .cc-trust span {
-    flex-basis: 100%;
-  }
-
-  .md-typeset .cc-trust a {
-    font-size: 17px;
+  .md-typeset ul.cc-trust__list {
+    justify-content: flex-start;
+    gap: 12px 22px;
   }
 
   .cc-actions,
@@ -2555,18 +2583,15 @@
   box-shadow: 0 0 0 1px rgba(11, 22, 32, 0.9), 0 40px 90px -36px rgba(11, 22, 32, 0.55);
 }
 
-[data-theme="light"] .md-typeset .cc-trust span {
+[data-theme="light"] .md-typeset .cc-trust__head,
+[data-theme="light"] .md-typeset .cc-hero .cc-trust__list a {
   color: var(--cc-muted);
 }
 
-[data-theme="light"] .md-typeset .cc-trust a {
-  color: var(--cc-muted);
-}
-
-[data-theme="light"] .md-typeset .cc-trust a:hover {
+[data-theme="light"] .md-typeset .cc-hero .cc-trust__list a:hover {
   color: var(--cc-text);
 }
 
-[data-theme="light"] .md-typeset .cc-trust a:last-child {
+[data-theme="light"] .md-typeset .cc-trust__head a {
   color: var(--cc-blue-deep);
 }
