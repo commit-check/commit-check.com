@@ -116,3 +116,16 @@ def on_post_build(config, **kwargs) -> None:
         (site / f"{legacy}.html").write_text(
             REDIRECT.format(url=base + target), encoding="utf-8"
         )
+
+
+def on_template_context(context, *, template_name, config, **kwargs):
+    """Give the 404 page the star count its header shows on every other page.
+
+    Sumi adds it to pages only. The function is private to Sumi, so check it
+    when Sumi is upgraded.
+    """
+    if template_name == "404.html":
+        from mkdocs_sumi.plugin import _repo_stars
+
+        context["repo_stars"] = _repo_stars(config)
+    return context

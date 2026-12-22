@@ -1,0 +1,39 @@
+{% extends "main.html" %}
+
+{#
+  Sumi resolves the header links page by page, and the 404 page is not a page
+  to it, so its header came out with the logo alone. The links are read from
+  `theme.header_links` here, as addresses from the site root: this page is
+  served at whatever address was asked for.
+#}
+{% set ns = namespace(links=[]) %}
+{% for l in config.theme.header_links %}
+  {% set path = l.link | replace('index.md', '') | replace('.md', '/') %}
+  {% set ns.links = ns.links + [{'text': l.text, 'href': l.link if '://' in l.link else (base_url ~ '/' ~ path) | replace('//', '/')}] %}
+{% endfor %}
+{% set button = config.theme.header_button %}
+{% set sumi = {
+  'repo_stars': repo_stars,
+  'header_links': ns.links,
+  'header_button': {'text': button.text, 'href': button.link, 'external': true},
+} %}
+
+{% block htmltitle %}<title>Page not found · {{ config.site_name }}</title>{% endblock %}
+
+{% block layout %}
+  {# The site navigation as the phone drawer only, as on the landing page. #}
+  {%- set drawer_items = side_items %}
+  {%- set side_items = [] %}
+  {%- include "partials/sidebar.html" %}
+  <main class="sumi-shell sumi-shell--no-side sumi-shell--no-toc" id="content">
+    <div class="sumi-404">
+      <div>
+        <div class="sumi-404-code">404</div>
+        <h1>{{ t('not_found_title') }}</h1>
+        <p>{{ t('not_found_text') }}</p>
+        <p><a class="sumi-btn sumi-btn--primary" href="{{ nav.homepage.url | url }}">{{ icon('house') }}{{ t('go_home') }}</a>
+           <button class="sumi-btn" type="button" data-sumi-palette>{{ icon('search') }}{{ t('search') }}</button></p>
+      </div>
+    </div>
+  </main>
+{% endblock %}

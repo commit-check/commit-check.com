@@ -75,19 +75,6 @@
   overflow-x: clip;
 }
 
-/* Sumi narrows the header and footer of a page with no sidebar to 1200px;
-   here they line up with the 1220px column instead, as on the docs pages. */
-@media (min-width: 921px) {
-  html[data-chrome="narrow"] :is(.sumi-header-inner, .sumi-footer-inner, .sumi-footer-links) {
-    max-width: var(--cc-page-w);
-    padding-inline: 20px;
-  }
-
-  html[data-chrome="narrow"] .sumi-footer-links::after {
-    inset-inline: 20px;
-  }
-}
-
 .cc-landing > .md-typeset {
   max-width: var(--cc-page-w, 1220px);
   margin: 0 auto;
@@ -755,8 +742,15 @@
   overflow: hidden;
 }
 
+.cc-term__bar > span:not(.cc-dots) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .cc-dots {
   display: flex;
+  flex: none;
   gap: 7px;
 }
 
