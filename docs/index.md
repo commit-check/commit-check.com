@@ -43,26 +43,27 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
   commit-msg hook, with ai_attribution = "disclose" in cchk.toml. The
   first commit carries Claude Code's default co-author trailer. Git's own
   "1 file changed" summary after the last line is left out, nothing else is.
+  The rejection is on screen from the first paint; only the fix is typed.
 -->
 <figure class="cc-term" aria-label="A commit-msg hook rejects a commit that credits an AI tool as a co-author, suggests the disclosure line, then accepts the corrected commit">
 <div class="cc-term__bar" aria-hidden="true"><span class="cc-dots"><i></i><i></i><i></i></span><span>~/app · feature/streaming · commit-msg hook</span></div>
-<div class="cc-term__body cc-tl" data-loop="17500">
-<div class="cc-line"><span class="cc-sigil">❯ </span><span data-type="400" data-speed="42">git commit</span><i class="cc-caret" data-until="1400"></i></div>
-<div class="cc-line cc-row" data-on="1400"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-fail">Failed</span></div>
-<div class="cc-line cc-t-dim" data-on="1550">- hook id: check-message</div>
-<div class="cc-line cc-t-dim" data-on="1650">- exit code: 1</div>
-<div class="cc-line cc-gap" data-on="1800"><span class="cc-t-fail cc-b">✖ Commit rejected by Commit Check</span><span class="cc-t-dim"> · 2 checks failed</span></div>
-<div class="cc-line cc-gap" data-on="2000"><span class="cc-t-fail cc-b">✖ CC014</span> ai-disclosure failed: Co-Authored-By: Claude &lt;noreply@anthropic.com&gt;</div>
-<div class="cc-line cc-t-dim" data-on="2150">  AI assistance is not disclosed with Assisted-by or Generated-by — detected: Claude Code</div>
-<div class="cc-line" data-on="2300">  <span class="cc-t-blue">Suggest:</span> Disclose the tool with "<span class="cc-t-pass cc-b">Assisted-by: Claude</span>"</div>
-<div class="cc-line cc-t-dim" data-on="2400">  Docs:    https://commit-check.com/rules/#cc014</div>
-<div class="cc-line cc-gap" data-on="2600"><span class="cc-t-fail cc-b">✖ CC015</span> ai-co-author failed: Co-Authored-By: Claude &lt;noreply@anthropic.com&gt;</div>
-<div class="cc-line cc-t-dim" data-on="2750">  An AI tool is credited as a co-author: Claude Code</div>
-<div class="cc-line" data-on="2900">  <span class="cc-t-blue">Suggest:</span> Use "<span class="cc-t-pass cc-b">Assisted-by: Claude</span>" in place of the co-author line</div>
-<div class="cc-line cc-t-dim" data-on="3000">  Docs:    https://commit-check.com/rules/#cc015</div>
-<div class="cc-line cc-gap" data-on="5200"><span class="cc-sigil">❯ </span><span data-type="5600" data-speed="42">git commit -m "feat: add streaming support" -m "Assisted-by: Claude"</span><i class="cc-caret" data-from="5200" data-until="8800"></i></div>
-<div class="cc-line cc-row" data-on="8800"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-pass">Passed</span></div>
-<div class="cc-line cc-t-dim" data-on="9000">[feature/streaming 2d519f5] feat: add streaming support</div>
+<div class="cc-term__body cc-tl" data-loop="14100">
+<div class="cc-line"><span class="cc-sigil">❯ </span>git commit</div>
+<div class="cc-line cc-row"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-fail">Failed</span></div>
+<div class="cc-line cc-t-dim">- hook id: check-message</div>
+<div class="cc-line cc-t-dim">- exit code: 1</div>
+<div class="cc-line cc-gap"><span class="cc-t-fail cc-b">✖ Commit rejected by Commit Check</span><span class="cc-t-dim"> · 2 checks failed</span></div>
+<div class="cc-line cc-gap"><span class="cc-t-fail cc-b">✖ CC014</span> ai-disclosure failed: Co-Authored-By: Claude &lt;noreply@anthropic.com&gt;</div>
+<div class="cc-line cc-t-dim">  AI assistance is not disclosed with Assisted-by or Generated-by — detected: Claude Code</div>
+<div class="cc-line">  <span class="cc-t-blue">Suggest:</span> Disclose the tool with "<span class="cc-t-pass cc-b">Assisted-by: Claude</span>"</div>
+<div class="cc-line cc-t-dim">  Docs:    https://commit-check.com/rules/#cc014</div>
+<div class="cc-line cc-gap"><span class="cc-t-fail cc-b">✖ CC015</span> ai-co-author failed: Co-Authored-By: Claude &lt;noreply@anthropic.com&gt;</div>
+<div class="cc-line cc-t-dim">  An AI tool is credited as a co-author: Claude Code</div>
+<div class="cc-line">  <span class="cc-t-blue">Suggest:</span> Use "<span class="cc-t-pass cc-b">Assisted-by: Claude</span>" in place of the co-author line</div>
+<div class="cc-line cc-t-dim">  Docs:    https://commit-check.com/rules/#cc015</div>
+<div class="cc-line cc-gap" data-on="1800"><span class="cc-sigil">❯ </span><span data-type="2200" data-speed="42">git commit -m "feat: add streaming support" -m "Assisted-by: Claude"</span><i class="cc-caret" data-from="1800" data-until="5400"></i></div>
+<div class="cc-line cc-row" data-on="5400"><span>check commit message</span><span class="cc-leader" aria-hidden="true"></span><span class="cc-t-pass">Passed</span></div>
+<div class="cc-line cc-t-dim" data-on="5600">[feature/streaming 2d519f5] feat: add streaming support</div>
 </div>
 </figure>
 <!-- The same policy on a pull request: one rule per row, the failing one first
@@ -82,7 +83,20 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 </ul>
 </figure>
 </div>
-<p class="cc-wrap cc-trust"><span>In the CI of</span><a href="https://github.com/apache">Apache</a><a href="https://github.com/freebsd">FreeBSD</a><a href="https://github.com/junit-team">JUnit</a><a href="https://github.com/cucumber">Cucumber</a><a href="https://github.com/TexasInstruments">Texas Instruments</a><a href="https://github.com/mila-iqia">Mila</a><a href="https://github.com/istio-ecosystem">Istio Ecosystem</a><a href="https://github.com/OpenDriveLab">OpenDriveLab</a><a href="https://github.com/OpenVisualCloud">Open Visual Cloud</a><a href="https://github.com/commit-check/commit-check-action/network/dependents">and more →</a></p>
+<div class="cc-wrap cc-trust">
+<p class="cc-trust__head"><span>In the CI of</span><a href="https://github.com/commit-check/commit-check-action/network/dependents">and more →</a></p>
+<ul class="cc-trust__list">
+<li><a href="https://github.com/apache"><img src="assets/adopters/apache.png" alt="" width="20" height="20">Apache</a></li>
+<li><a href="https://github.com/freebsd"><img src="assets/adopters/freebsd.png" alt="" width="20" height="20">FreeBSD</a></li>
+<li><a href="https://github.com/junit-team"><img src="assets/adopters/junit.png" alt="" width="20" height="20">JUnit</a></li>
+<li><a href="https://github.com/cucumber"><img src="assets/adopters/cucumber.png" alt="" width="20" height="20">Cucumber</a></li>
+<li><a href="https://github.com/TexasInstruments"><img src="assets/adopters/texas-instruments.png" alt="" width="20" height="20">Texas Instruments</a></li>
+<li><a href="https://github.com/mila-iqia"><img src="assets/adopters/mila.png" alt="" width="20" height="20">Mila</a></li>
+<li><a href="https://github.com/istio-ecosystem"><img src="assets/adopters/istio-ecosystem.png" alt="" width="20" height="20">Istio Ecosystem</a></li>
+<li><a href="https://github.com/OpenDriveLab"><img src="assets/adopters/opendrivelab.png" alt="" width="20" height="20">OpenDriveLab</a></li>
+<li><a href="https://github.com/OpenVisualCloud"><img src="assets/adopters/open-visual-cloud.png" alt="" width="20" height="20">Open Visual Cloud</a></li>
+</ul>
+</div>
 </section>
 
 <section class="cc-band cc-paths" id="where-it-runs" aria-labelledby="cc-paths-title">

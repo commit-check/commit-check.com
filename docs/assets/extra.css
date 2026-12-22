@@ -36,7 +36,8 @@
   --sumi-line-2: #c9d3da;
   --sumi-link: var(--cc-link);
   --sumi-link-hover: #0f5570;
-  --sumi-header-bg: rgba(255, 255, 255, 0.9);
+  /* Opaque: a see-through white turns grey over the landing page's Ink bands. */
+  --sumi-header-bg: #ffffff;
   --sumi-code-bg: #f6f8f9;
   --sumi-code-head: #eef2f4;
   --sumi-code-inline: #eef2f4;
@@ -146,24 +147,6 @@ body {
 
 .sumi-brand-name {
   letter-spacing: -0.01em;
-}
-
-/* Buttons -------------------------------------------------------------------
-   A primary button is Signal Blue with Ink text: white on this blue is 3.1:1,
-   under the 4.5:1 a button label needs; Ink on it is 5.9:1. */
-.sumi-prose .md-button--primary,
-.sumi-btn--primary {
-  background-color: var(--cc-brand);
-  border-color: var(--cc-brand);
-  color: var(--cc-ink);
-}
-
-.sumi-prose .md-button--primary:focus,
-.sumi-prose .md-button--primary:hover,
-.sumi-btn--primary:hover {
-  background-color: var(--cc-brand-light);
-  border-color: var(--cc-brand-light);
-  color: var(--cc-ink);
 }
 
 /* Feature grid: the card hover picks up the brand colour. */
