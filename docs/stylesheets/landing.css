@@ -897,12 +897,15 @@
 
 /* The player rounds the video to whole pixels and lets a line of its black
    ground show at the edge. Two pixels of overscan put that line outside the
-   frame, which clips it. */
+   frame, which clips it. The filter changes no colour: it makes the browser
+   flatten the player before the frame clips it, or the black ground still
+   shows through the soft edge at the corners and in a zoomed page. */
 .md-typeset .cc-video__frame iframe {
   width: calc(100% + 4px);
   max-width: none;
   height: calc(100% + 4px);
   margin: -2px;
+  filter: opacity(1);
 }
 
 /* Under the poster's own headline, on its left edge, where the frame is empty. */
