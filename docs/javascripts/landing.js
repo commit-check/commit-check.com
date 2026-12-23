@@ -1,6 +1,6 @@
 /*
- * Landing page demos: the commit-msg terminal in the hero and the tabbed
- * GitHub Action window.
+ * Landing page demos: the commit-msg terminal in the hero, the tabbed GitHub
+ * Action window and the video poster.
  *
  * Loaded on every page through extra_javascript, and a no-op on every page
  * but the home page. Instant navigation swaps the page content without a
@@ -199,6 +199,24 @@
     });
   }
 
+  /* The video poster: swap it for the player on click. A modified click still
+     opens YouTube in a new tab, as any link would. */
+  function setupVideo(link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var player = document.createElement("iframe");
+      player.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0";
+      player.title = link.dataset.title;
+      player.allow = "autoplay; encrypted-media; picture-in-picture";
+      // The attribute, not the allow token: Safari only knows the attribute.
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      link.replaceWith(player);
+      player.focus();
+    });
+  }
+
   function init() {
     stops.forEach(function (stop) { stop(); });
     stops = [];
@@ -207,6 +225,7 @@
     if (motion) each(document, ".cc-term .cc-tl[data-loop]", setupLoop);
     each(document, ".cc-demo", function (demo) { setupDemo(demo, motion); });
     each(document, ".cc-copy", setupCopy);
+    each(document, ".cc-video__play", setupVideo);
   }
 
   if (typeof document$ !== "undefined") {

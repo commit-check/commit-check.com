@@ -99,6 +99,21 @@ description: Commit policy as code for teams and AI agents. Messages, branches, 
 </div>
 </section>
 
+<!-- The one-minute video. The poster is a plain link to YouTube; landing.js
+     swaps it for the player on click, so nothing loads from YouTube before. -->
+<section class="cc-band cc-video" id="video" aria-labelledby="cc-video-title">
+<div class="cc-wrap cc-video__grid">
+<header class="cc-head">
+<p class="cc-eyebrow">In one minute</p>
+<h2 id="cc-video-title" class="cc-h2">What is Commit Check? <span class="cc-soft">Follow one bad commit.</span></h2>
+<p class="cc-sub">It gets stopped on the laptop, fixed in seconds, and checked again on the pull request.</p>
+</header>
+<div class="cc-video__frame">
+<a class="cc-video__play" href="https://www.youtube.com/watch?v=jnS5VhFEMGY" data-video="jnS5VhFEMGY" data-title="What is Commit Check?" aria-label="Play the video: What is Commit Check? (1 minute)"><img src="assets/intro-video.webp" alt="" width="1520" height="855" loading="lazy"><span class="cc-video__button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7z" fill="currentColor"/></svg></span></a>
+</div>
+</div>
+</section>
+
 <section class="cc-band cc-paths" id="where-it-runs" aria-labelledby="cc-paths-title">
 <div class="cc-wrap">
 <div class="cc-paths__top">
