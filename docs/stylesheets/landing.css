@@ -895,6 +895,16 @@
   border: 0;
 }
 
+/* The player rounds the video to whole pixels and lets a line of its black
+   ground show at the edge. Two pixels of overscan put that line outside the
+   frame, which clips it. */
+.md-typeset .cc-video__frame iframe {
+  width: calc(100% + 4px);
+  max-width: none;
+  height: calc(100% + 4px);
+  margin: -2px;
+}
+
 /* Under the poster's own headline, on its left edge, where the frame is empty. */
 .cc-video__button {
   position: absolute;

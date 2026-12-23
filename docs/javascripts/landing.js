@@ -208,7 +208,9 @@
       var player = document.createElement("iframe");
       player.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0";
       player.title = link.dataset.title;
-      player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      player.allow = "autoplay; encrypted-media; picture-in-picture";
+      // The attribute, not the allow token: Safari only knows the attribute.
+      player.allowFullscreen = true;
       player.referrerPolicy = "strict-origin-when-cross-origin";
       link.replaceWith(player);
       player.focus();
