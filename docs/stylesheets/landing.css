@@ -841,6 +841,84 @@
   to { background: transparent; }
 }
 
+/* --------------------------------------------------------------- video -- */
+
+/* The heading keeps the page's left edge and the player takes the rest. The
+   player lands in the frame the poster held, so nothing moves on click. */
+.cc-video__grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media screen and (min-width: 960px) {
+  .cc-video__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+
+  .cc-video__grid .cc-head {
+    grid-column: 1 / 3;
+    padding-right: 20px;
+  }
+
+  .cc-video__frame {
+    grid-column: 3 / 6;
+  }
+}
+
+.cc-video__frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--cc-line), 0 16px 40px rgba(11, 22, 32, 0.1);
+}
+
+.md-typeset .cc-video__play {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.md-typeset .cc-video__play:focus-visible {
+  outline: 3px solid var(--cc-blue);
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.md-typeset .cc-video__frame :is(img, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+}
+
+/* Under the poster's own headline, on its left edge, where the frame is empty. */
+.cc-video__button {
+  position: absolute;
+  left: 7.9%;
+  bottom: 11%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--cc-ink);
+  color: #ffffff;
+  transition: background-color 150ms;
+}
+
+.cc-video__play:hover .cc-video__button {
+  background: #176b89;
+}
+
+.cc-video__button svg {
+  width: 28px;
+  height: 28px;
+}
+
 /* ------------------------------------------------------ where it runs -- */
 
 /* The file sits beside the heading, over the last two of the five cards
@@ -2385,6 +2463,16 @@
 
   .md-typeset .cc-stage .cc-line { min-height: 19px; }
   .md-typeset .cc-stage .cc-gap { margin-top: 19px; }
+
+  .cc-video__button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cc-video__button svg {
+    width: 20px;
+    height: 20px;
+  }
 
   /* On a phone the stage tells the hook half of the story only. */
   .md-typeset .cc-prcheck {
