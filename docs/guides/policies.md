@@ -1,3 +1,8 @@
+---
+seo_title: "Enforce an AI contribution policy or DCO in CI · Commit Check"
+description: "Turn your project's AI policy into a check: forbid or disclose AI attribution, keep AI out of co-author and sign-off lines, with tested cchk.toml recipes."
+---
+
 # Policy guides
 
 Two rules are off by default because they encode a decision only your project
@@ -609,6 +614,104 @@ jobs:
 The rest of the policy is for reviewers to judge: self-review, being able to
 explain every changed line, saying why a bug fix matters, and marking rough
 drafts as such.
+
+### An AI policy for Google Summer of Code { #gsoc }
+
+Organizations applying to Google Summer of Code 2027
+[must link to their AI policy](https://groups.google.com/g/google-summer-of-code-announce/c/h__Bop_koG0)
+in the application, which is open from January 18 to February 2, 2027. The
+program asks for the policy, not for a check. The check is for later, when new
+contributors start opening pull requests and somebody has to read them all.
+
+If you have no policy yet, the Scientific Python guide has
+[three `AI_POLICY.md` templates](https://learn.scientific-python.org/development/guides/ai/)
+to start from. All three say that only people can be co-authors and that AI
+never signs off a commit. They differ in what they ask beyond that:
+
+| Template | The `Assisted-by:` trailer | Also asks for |
+|---|---|---|
+| All in | can be used | disclosure that names the tool |
+| Moderate | should be used | an issue where a maintainer agreed to the change |
+| Minimal | must be used, as `<harness>:<model>` | an issue before the pull request |
+
+For **All in**, a co-author or sign-off line naming an AI tool fails, and a
+missing trailer is only reported:
+
+```toml title="cchk.toml"
+warn = ["ai_disclosure"]       # report a missing trailer, do not fail
+
+[commit]
+ai_attribution = "disclose"
+conventional_commits = false   # keep your own commit style
+subject_max_length = 0
+subject_min_length = 0
+```
+
+For **Moderate**, require an issue as well. The rule cannot tell an
+AI-assisted pull request from any other, so it asks every one of them for an
+issue, except those from the bots you list:
+
+```toml title="cchk.toml"
+warn = ["ai_disclosure"]
+
+[commit]
+ai_attribution = "disclose"
+conventional_commits = false
+subject_max_length = 0
+subject_min_length = 0
+ignore_authors = ["dependabot[bot]", "renovate[bot]"]
+
+[pull_request]
+require_issue_reference = true
+```
+
+For **Minimal**, the trailer is required once a commit shows an AI tool, and
+it has to name the harness and the model:
+
+```toml title="cchk.toml"
+[commit]
+ai_attribution = "disclose"
+ai_disclosure_trailers = ["Assisted-by"]
+ai_disclosure_pattern = '^[^:\s]+:\S+$'
+conventional_commits = false
+subject_max_length = 0
+subject_min_length = 0
+ignore_authors = ["dependabot[bot]", "renovate[bot]"]
+
+[pull_request]
+require_issue_reference = true
+```
+
+`Assisted-by: claude-code:claude-opus-5` passes all three. Under Minimal,
+`Assisted-by: Claude` fails because it names no model:
+
+```text
+✖ Commit rejected by Commit Check · 1 check failed
+
+✖ CC014 ai-disclosure failed: Assisted-by: Claude
+  The Assisted-by value does not match the required pattern: ^[^:\s]+:\S+$
+  Suggest: Write the Assisted-by value so that it matches ^[^:\s]+:\S+$ (set by ai_disclosure_pattern in the [commit] config)
+  Docs:    https://commit-check.com/rules/#cc014
+```
+
+A commit that shows no sign of AI passes all three, whether or not a tool
+helped. To put the question to every contributor, add two boxes to the pull
+request template and [require one of them](#requiring-the-templates-ai-declaration):
+
+```toml title="cchk.toml"
+[pull_request]
+ai_declaration_checkboxes = ["No AI tools were used", "I used AI tools"]
+```
+
+```markdown title=".github/pull_request_template.md"
+- [ ] No AI tools were used in this pull request.
+- [ ] I used AI tools, named them above, and can explain every change.
+```
+
+Run it with the [workflow from the Go recipe](#go), which reads the commits
+and the description. The rest of these templates is for a mentor to judge:
+whether the contributor understands the change, answers review themselves, and
+did not hand the work to an unattended agent.
 
 ### Exempting automation
 
