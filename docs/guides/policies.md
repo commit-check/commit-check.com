@@ -631,7 +631,7 @@ never signs off a commit. They differ in what they ask beyond that:
 | Template | The `Assisted-by:` trailer | Also asks for |
 |---|---|---|
 | All in | can be used | disclosure that names the tool |
-| Moderate | should be used | an issue where a maintainer agreed to the change |
+| Moderate | should be used | disclosure that names the tool, and an issue or discussion where a maintainer agreed to the change |
 | Minimal | must be used, as `<harness>:<model>` | an issue before the pull request |
 
 For **All in**, a co-author or sign-off line naming an AI tool fails, and a
@@ -649,7 +649,8 @@ subject_min_length = 0
 
 For **Moderate**, require an issue as well. The rule cannot tell an
 AI-assisted pull request from any other, so it asks every one of them for an
-issue, except those from the bots you list:
+issue, except those from the bots you list. A discussion counts when it is
+written as `#123`, but a link to one does not:
 
 ```toml title="cchk.toml"
 warn = ["ai_disclosure"]
@@ -696,7 +697,9 @@ require_issue_reference = true
 
 A commit that shows no sign of AI passes all three, whether or not a tool
 helped. To put the question to every contributor, add two boxes to the pull
-request template and [require one of them](#requiring-the-templates-ai-declaration):
+request template and [require one of them](#requiring-the-templates-ai-declaration).
+Moderate and Minimal already have a `[pull_request]` table, so add just the
+`ai_declaration_checkboxes` line to it:
 
 ```toml title="cchk.toml"
 [pull_request]
