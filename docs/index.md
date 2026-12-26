@@ -3,8 +3,8 @@ hide:
   - toc
 template: landing.html
 title: Commit Check
-seo_title: Commit Check — Commit policy as code for teams and AI agents
-description: Commit policy as code for teams and AI agents. Messages, branches, authors and AI attribution, checked from your commit hook to every pull request, on GitHub, GitLab and Bitbucket.
+seo_title: "Commit Check: linter for commit messages, branch names and AI attribution"
+description: "Check commit messages, branch names, authors and AI attribution from one config file: as a pre-commit hook, in GitHub Actions, GitLab CI and Bitbucket Pipelines."
 ---
 
 <!-- markdownlint-disable MD041 MD033 MD036 MD025 -->

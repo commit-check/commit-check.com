@@ -1,3 +1,8 @@
+---
+seo_title: "Check commits alongside semantic-release and release-please · Commit Check"
+description: "Use Commit Check with the release tools that read your commit messages, and let their own pull requests through."
+---
+
 # With release tools
 
 release-please, semantic-release, git-cliff and `cz bump` read your commit

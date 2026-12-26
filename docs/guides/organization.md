@@ -1,3 +1,8 @@
+---
+seo_title: "Enforce commit message and branch rules across a GitHub organization · Commit Check"
+description: "Keep one commit policy for every repository in an organization and let each repository inherit or override it."
+---
+
 # Across an organization
 
 Copying `cchk.toml` into forty repositories works until the day you want to

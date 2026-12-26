@@ -1,5 +1,5 @@
 ---
-seo_title: "Commit Check GitHub Action: commits, branches, PR titles"
+seo_title: "GitHub Action to lint commit messages, branch names and PR titles · Commit Check"
 description: "Check commit messages, branch names, pull request titles and AI attribution on every pull request with commit-check-action, and make it a required check."
 ---
 
