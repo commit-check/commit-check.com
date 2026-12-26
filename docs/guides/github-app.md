@@ -1,3 +1,8 @@
+---
+seo_title: "GitHub App to check commits and branch names on every pull request · Commit Check"
+description: "Check commit messages, branch names and AI attribution on every pull request without a workflow file."
+---
+
 # GitHub App
 
 The hosted [Commit Check App](https://github.com/apps/commit-check)
