@@ -619,23 +619,27 @@ drafts as such.
 
 Organizations applying to Google Summer of Code 2027
 [must link to their AI policy](https://groups.google.com/g/google-summer-of-code-announce/c/h__Bop_koG0)
-in the application, which is open from January 18 to February 2, 2027. The
-program asks for the policy, not for a check. The check is for later, when new
-contributors start opening pull requests and somebody has to read them all.
+in the application, which is open from January 18 to February 2, 2027, 18:00
+UTC. The program asks for the policy, not for a check. The check is for later,
+when new contributors start opening pull requests and somebody has to read them
+all.
 
 If you have no policy yet, the Scientific Python guide has
 [three `AI_POLICY.md` templates](https://learn.scientific-python.org/development/guides/ai/)
-to start from. All three say that only people can be co-authors and that AI
-never signs off a commit. They differ in what they ask beyond that:
+to start from. **All in** welcomes AI-assisted work, and **Minimal** turns away
+unsolicited AI-generated pull requests. All three ask for disclosure, say that
+only people can be co-authors and that AI never signs off a commit, and write
+the trailer as `Assisted-by: <harness>:<model>`. They differ in the rest:
 
 | Template | The `Assisted-by:` trailer | Also asks for |
 |---|---|---|
-| All in | can be used | disclosure that names the tool |
-| Moderate | should be used | disclosure that names the tool, and an issue or discussion where a maintainer agreed to the change |
-| Minimal | must be used, as `<harness>:<model>` | an issue before the pull request |
+| All in | can be used | the name of the tool |
+| Moderate | should be used | the name of the tool, and an issue or discussion where a maintainer agreed to the change |
+| Minimal | must be used | an issue before the pull request |
 
-For **All in**, a co-author or sign-off line naming an AI tool fails, and a
-missing trailer is only reported:
+For **All in**, a co-author or sign-off line naming an AI tool fails, and so
+does a commit the tool made [under its own name](#letting-a-tool-commit-as-itself).
+A missing trailer is only reported:
 
 ```toml title="cchk.toml"
 warn = ["ai_disclosure"]       # report a missing trailer, do not fail
@@ -645,6 +649,7 @@ ai_attribution = "disclose"
 conventional_commits = false   # keep your own commit style
 subject_max_length = 0
 subject_min_length = 0
+ignore_authors = ["dependabot[bot]", "renovate[bot]"]
 ```
 
 For **Moderate**, require an issue as well. The rule cannot tell an
@@ -708,7 +713,7 @@ ai_declaration_checkboxes = ["No AI tools were used", "I used AI tools"]
 
 ```markdown title=".github/pull_request_template.md"
 - [ ] No AI tools were used in this pull request.
-- [ ] I used AI tools, named them above, and can explain every change.
+- [ ] I used AI tools, named them in this description, and can explain every change.
 ```
 
 Run it with the [workflow from the Go recipe](#go), which reads the commits
