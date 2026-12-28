@@ -197,9 +197,9 @@ which is not bound by the workflow's token.
 
     Since December 2, 2026, GitHub also
     [blocks this trigger by default](https://docs.github.com/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)
-    in public repositories that have no Actions event policy of their own. To
-    keep such a workflow running, allow `pull_request_target` for that workflow
-    file only, under **Settings → Actions → Policies**.
+    in public repositories with no applicable Actions event policy. To keep such
+    a workflow running, allow `pull_request_target` for that workflow file only,
+    under **Settings → Actions → Policies**.
 
 The checks themselves still run on fork pull requests and still fail the build;
 only the commenting is affected.
