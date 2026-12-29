@@ -12,7 +12,8 @@ most expensive one:
 | Policy | Native GitHub | Commit Check |
 |---|---|---|
 | Commit message patterns | [Enterprise plan only](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization) (from [$21/user/month](https://github.com/pricing)) | Every plan, free |
-| Author / committer email patterns | Enterprise plan only | Every plan, free |
+| Author email patterns | Enterprise plan only | Every plan, free |
+| Committer email patterns | Enterprise plan only | Not checked |
 | Branch naming patterns | Enterprise plan only | Every plan, free |
 | Branch/tag rulesets on a private repository | [Pro or Team plan and up](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets); push rulesets Team and up | Every plan, free |
 | Organization-wide rules | Team plan and up, enforced centrally | [Shared config via `inherit_from`](../guides/organization.md) — each repo opts in, local settings override |
