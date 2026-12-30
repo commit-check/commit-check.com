@@ -11,6 +11,7 @@ page that documents it.
 
 | Version | What changed | Documented in |
 |---|---|---|
+| [2.30.0](#v2300) | Links to AI sessions can be kept out of commits and pull requests (opt-in); placeholder author emails such as `you@example.com` rejected by default; the JSON carries the whole corrected message; Bitbucket and Azure DevOps merge subjects pass | [CC019](rules.md#cc019) · [CC102](rules.md#cc102) · [Reading the JSON](example.md#reading-the-json) · [CC001](rules.md#cc001) |
 | [2.29.0](#v2290) | One `--rev` range checks every commit of a branch; `--print-config` prints the rules in force; AI tools you name may author commits (opt-in) | [Checking a range of commits](example.md#checking-a-range-of-commits) · [Printing the config in force](configuration.md#printing-the-config-in-force) · [CC017](rules.md#cc017) |
 | [2.28.0](#v2280) | A pull request may change at most so many lines, lock files left out, with a smaller cap for AI-assisted ones (opt-in); release bots' branches pass the branch check | [CC505](rules.md#cc505) · [CC201](rules.md#cc201) |
 | [2.27.0](#v2270) | A pull request may change at most so many files, with a smaller cap for AI-assisted ones (opt-in); a merge with a reworded message is still a merge | [CC504](rules.md#cc504) · [CC006](rules.md#cc006) |
@@ -51,6 +52,24 @@ page that documents it.
 | [2.6.0](#v260) | `--format json` and the Python API; `--compact`, `--no-banner` | [Command-line recipes](example.md#output-for-scripts-and-ci) |
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
+
+## v2.30.0 (2026-12-30) { #v2300 }
+
+### Added
+
+* `allow_ai_session_links = false` rejects links to an AI tool's session, such as the `Claude-Session:` trailer, in commits, pull request titles and descriptions. ([CC019](rules.md#cc019), [#792](https://github.com/commit-check/commit-check/pull/792))
+* The JSON output carries `fixed_message`, the whole message with every mechanical correction applied. ([Reading the JSON](example.md#reading-the-json), [#796](https://github.com/commit-check/commit-check/pull/796), [#802](https://github.com/commit-check/commit-check/pull/802))
+
+### Changed
+
+* The author email check rejects placeholder addresses by default: `example.com`, `example.net`, `example.org`, `.example`, `.invalid`, `.test` and `localhost`. `author_email_pattern = "^.+@.+$"` brings the old behaviour back. ([CC102](rules.md#cc102), [#793](https://github.com/commit-check/commit-check/pull/793))
+* CC101 and CC102 errors say author, not committer. ([#803](https://github.com/commit-check/commit-check/pull/803))
+
+### Fixed
+
+* The subjects Bitbucket and Azure DevOps write for a merged pull request pass, and so does the merge Bitbucket Cloud makes to sync a branch. ([CC001](rules.md#cc001), [#798](https://github.com/commit-check/commit-check/pull/798), [#799](https://github.com/commit-check/commit-check/pull/799))
+* A signed commit is read correctly when `log.showSignature` is on. ([#797](https://github.com/commit-check/commit-check/pull/797))
+* A message with non-ASCII text is read correctly when git's output is not UTF-8, and a commit whose text is not valid UTF-8 is checked instead of stopping the run. ([#800](https://github.com/commit-check/commit-check/pull/800), [#801](https://github.com/commit-check/commit-check/pull/801))
 
 ## v2.29.0 (2026-12-22) { #v2290 }
 

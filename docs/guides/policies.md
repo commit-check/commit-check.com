@@ -414,6 +414,23 @@ allow_ai_authors = ["Copilot"]
 This needs Commit Check 2.29.0. An earlier version ignores the setting and
 still rejects the commit.
 
+### Keeping out links to AI sessions
+
+Some tools add a link to their session, such as Claude Code's
+`Claude-Session:` trailer or Copilot's `Agent-Logs-Url:`. It usually opens
+only for the person who ran the session. A project can keep these links out
+and still ask for a disclosure:
+
+```toml title="cchk.toml"
+[commit]
+ai_attribution = "disclose"
+allow_ai_session_links = false
+```
+
+[CC019](../rules.md#cc019) then rejects the link in commits, pull request
+titles and descriptions, under every `ai_attribution` policy. This needs
+Commit Check 2.30.0.
+
 ### Choosing the format
 
 `ai_disclosure_trailers` is the list of trailers that count as a disclosure,

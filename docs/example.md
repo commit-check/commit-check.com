@@ -150,7 +150,7 @@ multibranch inside a Jenkins build. A merge or pull request's source branch is
 read first. With none of these set, the name is `HEAD`. The variables other
 than GitHub's are read from 2.18.3 on.
 
-## Checking the committer
+## Checking the author { #checking-the-committer }
 
 ```console
 $ commit-check --author-name --author-email
@@ -394,6 +394,23 @@ type at all, one over the length limit, a verb that is not imperative — and
 `suggest` then keeps the rule's general advice. A tool can apply a non-empty
 `fix` as it stands, and [`--fix`](#fixing-a-message-in-place) does that to a
 message file; a person only ever needs `suggest`.
+
+Each `fix` answers its own rule only. A message that breaks two rules has no
+`fix` that can be committed as it stands, so from 2.30.0 the report also
+carries `fixed_message`, the whole message with every correction applied:
+
+```console
+$ printf 'Fix: close the file\n\nCo-authored-by: Claude <noreply@anthropic.com>\n' |
+    CCHK_AI_ATTRIBUTION=forbid commit-check -m --format json | jq '{status, fixed_message}'
+{
+  "status": "fail",
+  "fixed_message": "fix: close the file"
+}
+```
+
+It is the text `--fix` would write. It is empty when nothing failed, and when
+a failure is left that takes a judgment. With a range, each commit has its
+own.
 
 A rule listed under [`warn`](configuration.md#report-a-rule-without-enforcing-it)
 reports with `"status": "warn"` instead of `"fail"`. The top-level `status` is
