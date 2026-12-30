@@ -11,14 +11,14 @@ the page explaining it.
 Take an author name check that rejects a name starting with a digit:
 
 ```shell
-check committer name.....................................................Failed
+check author name........................................................Failed
 - hook id: check-author-name
 - exit code: 1
 
 ✖ Commit rejected by Commit Check · 1 check failed
 
 ✖ CC101 author-name failed: 12
-  The committer name seems invalid
+  The author name seems invalid
   Suggest: git config user.name 'Your Name'
   Docs:    https://commit-check.com/rules/#cc101
 ```

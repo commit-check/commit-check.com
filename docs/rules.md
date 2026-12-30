@@ -47,7 +47,7 @@ Rule IDs are grouped by what they inspect:
 | Range | Category | Inspects |
 |---|---|---|
 | `CC0xx` | [Commit message](#commit-message-rules) | The subject, body, and trailers of a commit message |
-| `CC1xx` | [Author](#author-rules) | The committer's configured name and email |
+| `CC1xx` | [Author](#author-rules) | The author's name and email |
 | `CC2xx` | [Branch](#branch-rules) | The current branch's name and its position relative to a target branch |
 | `CC3xx` | [Push and files](#push-rules) | The push operation, and the files a commit touches |
 | `CC4xx` | [Tag](#tag-rules) | The names of the tags pointing at the commit |
@@ -107,6 +107,7 @@ Run with `-m` / `--message`.
 | [CC016](#cc016) | `ai-signoff` | An AI tool signed off the commit | `-m` | ⚪ Off |
 | [CC017](#cc017) | `ai-author` | An AI tool is the commit author | `-m` | ⚪ Off |
 | [CC018](#cc018) | `body-max-line-length` | Body lines must be at most `{max_len}` characters | `-m` | ⚪ Off |
+| [CC019](#cc019) | `allow-ai-session-links` | Links to AI sessions are not allowed | `-m` | ⚪ Off |
 
 </div>
 
@@ -116,8 +117,8 @@ Run with `-m` / `--message`.
 
 | Code | Name | Message | Check | Default |
 |---|---|---|---|---|
-| [CC101](#cc101) | `author-name` | The committer name seems invalid | `-n` | ✅ On |
-| [CC102](#cc102) | `author-email` | The committer's email seems invalid | `-e` | ✅ On |
+| [CC101](#cc101) | `author-name` | The author name seems invalid | `-n` | ✅ On |
+| [CC102](#cc102) | `author-email` | The author's email seems invalid | `-e` | ✅ On |
 
 </div>
 
@@ -213,6 +214,20 @@ topic` or GitHub's `Merge pull request #12 from …`, is accepted as it is;
 whether merge commits are allowed at all is [CC006](#cc006)'s call. A subject
 someone typed that merely starts with `Merge `, such as `Merge the parser
 rewrite`, is judged like any other.
+
+From 2.30.0 the subjects Bitbucket and Azure DevOps write when they merge a
+pull request are accepted too:
+
+| Host | Subject |
+|---|---|
+| Bitbucket Cloud, merge or squash | `Merged in feature/x (pull request #12)` |
+| Bitbucket Cloud, syncing a branch with its target | `Merged main into feature/x`, when the commit is a merge |
+| Bitbucket Data Center, merge | `Pull request #12: Drop the old trigger` |
+| Azure DevOps, merge or squash | `Merged PR 12: Drop the old trigger` |
+
+A Bitbucket Data Center squash carries the pull request title behind the same
+`Pull request #12: ` prefix. That title is the author's, so it is still
+checked, without the prefix.
 
 The same goes for the subjects `git revert` writes: `Revert "<subject>"`, and
 `Reapply "<subject>"` when the commit reverted is itself a revert. GitHub's
@@ -694,7 +709,8 @@ Rejects a commit whose message carries any AI attribution:
   emoji), Amp's `Amp-Thread-ID:`, the Copilot coding agent's
   `Agent-Logs-Url:`, Cursor's `Made-with: Cursor`;
 * an agent run link on its own line: a Claude Code session, Codex task, Devin
-  session, Jules task or Cursor agent link;
+  session, Jules task or Cursor agent link ([CC019](#cc019) rejects these
+  links alone, under any policy);
 * a generic AI model name.
 
 Copilot is also recognised by its `N+Copilot@users.noreply.github.com`
@@ -969,13 +985,64 @@ through a long transfer, so users had to start again.
   a subject of your own is checked. Also commits by `dependabot[bot]` and
   `renovate[bot]`, which copy release notes into the body.
 
+### allow-ai-session-links (CC019) { #cc019 }
+
+**What it does**
+
+With `allow_ai_session_links = false`, rejects a commit message that links to
+an AI tool's session: Claude Code's `Claude-Session:` trailer and session
+links, the Copilot coding agent's `Agent-Logs-Url:`, Amp's `Amp-Thread-ID:`
+and thread links, and the task, agent or session links of Codex, Cursor, Devin
+and Jules. A link inside a sentence counts too.
+
+It is a switch of its own, whatever `ai_attribution` says, so a project can
+ask for an `Assisted-by:` disclosure and still keep these links out. It reads
+pull request titles and descriptions as well as commits. It needs Commit
+Check 2.30.0.
+
+**Why is this bad?**
+
+A session link usually opens only for the person who ran the session. For
+everyone else who reads the history it is a dead link.
+
+**Example**
+
+```toml title="cchk.toml"
+[commit]
+ai_attribution = "disclose"
+allow_ai_session_links = false
+```
+
+```text
+fix: close the file
+
+Assisted-by: Claude Code
+Claude-Session: https://claude.ai/code/session_01AbCdEf
+```
+
+```text
+✖ CC019 allow-ai-session-links failed: Claude Code
+  Links to AI sessions are not allowed — detected: Claude Code
+  Suggest: Remove the AI session link and re-commit
+```
+
+The report names the tool and does not repeat the link.
+[`--fix`](example.md#fixing-a-message-in-place) removes a line that is only
+the link. A sentence with a link in it is left for the author to reword.
+
+**Options**
+
+* `commit.allow_ai_session_links` — set to `false` to enable this rule.
+* `commit.allow_ai_authors` does not exempt a tool from it.
+  `commit.ignore_authors` skips it for the commits an ignored author makes.
+
 ## Author rules
 
 ### author-name (CC101) { #cc101 }
 
 **What it does**
 
-Checks the committer's configured name against a pattern. The built-in pattern
+Checks the author's name against a pattern. The built-in pattern
 accepts letters (including accented Latin characters), spaces, and
 `, . ' -`, and always allows `[bot]` accounts.
 
@@ -1015,38 +1082,45 @@ git config --global user.name "Your Name"
 
 **What it does**
 
-Checks the committer's configured email against a pattern. The built-in pattern
-is `^.+@.+$`, which only requires an `@` with something on either side.
+Checks the author's email against a pattern. The built-in pattern asks for an
+`@` with something on either side, at a domain that can exist. From 2.30.0 it
+rejects the placeholder addresses a tool or a copied command leaves behind:
+`example.com`, `example.net`, `example.org`, `.example`, `.invalid`, `.test`
+and `localhost`, with their subdomains. RFC 2606 and RFC 6761 reserve these
+names, so nobody owns a mailbox there. The address git makes up from a
+machine's name, such as `jane@MacBook.local`, is still accepted.
 
 **Why is this bad?**
 
-An address with no `@` is not routable, so it breaks the link between a commit
-and its author: forges cannot attribute the commit to an account, and
-mailmap-based tooling cannot merge identities.
+An address with no `@`, or one at a domain nobody can own, breaks the link
+between a commit and its author: forges cannot attribute the commit to an
+account, and mailmap-based tooling cannot merge identities. Coding agents and
+sandboxes often commit with such a placeholder, and after the merge the author
+is hard to correct.
 
-The built-in pattern is deliberately permissive — it is a sanity check, not a
-policy. Its real value comes from replacing it, which is how organisations
-require contributions to come from a corporate address.
+The built-in pattern is a sanity check, not a policy. Replace it to require
+contributions to come from a company address.
 
 **Example**
 
-With `author_email_pattern = "^.+@example\\.com$"` configured:
-
-```bash
-git config user.email you@gmail.com
+```text
+✖ CC102 author-email failed: codex@example.com
+  The author's email seems invalid
+  Suggest: Set your own address with git config user.email
 ```
 
 Use instead:
 
 ```bash
-git config --global user.email you@example.com
+git config --global user.email you@your-company.com
 ```
 
 **Options**
 
-* `commit.author_email_pattern` — the regex to match against. Defaults to
-  `^.+@.+$`; set something like `"^.+@example\\.com$"` to require a company
-  domain.
+* `commit.author_email_pattern` — the regex to match against, replacing the
+  built-in pattern. Set something like `"^.+@your-company\\.com$"` to require
+  a company domain, or `"^.+@.+$"` to accept placeholder addresses again, as
+  versions before 2.30.0 did.
 
 To reject an address instead of requiring one, use a negative lookahead. This
 refuses GitHub's no-reply addresses (`jane@users.noreply.github.com` and
@@ -1058,11 +1132,8 @@ lose their link to the author's account after a GitHub username change:
 author_email_pattern = '(?i)^(?!.*@users\.noreply\.github\.com$).+@.+$'
 ```
 
-!!! note
-
-    Because the built-in pattern only looks for an `@`, local and placeholder
-    addresses such as `root@localhost` pass it. Set `author_email_pattern`
-    if you need to reject those.
+A custom pattern replaces the built-in one, so this one accepts
+`root@localhost` again. Add the names to the lookahead to keep them out.
 
 ## Branch rules
 
