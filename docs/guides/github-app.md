@@ -124,6 +124,40 @@ ai_label = true              # label AI-written pull requests "ai-assisted"
   **Pull requests: write** permission; an installation approved before the App
   asked for it has to accept the new permission first.
 
+### Open pull requests per author
+
+A cap on how many pull requests one author may have open in a repository at a
+time. It is off until `max_open_per_author` is set:
+
+```toml title="cchk.toml"
+[pull_request]
+max_open_per_author = 3      # an author's fourth open pull request is closed
+max_open_exempt_after_merged = 5   # authors with 5 merged pull requests here are not limited
+```
+
+A pull request opened over the cap is closed right away, with a comment that
+gives the cap, lists the author's open pull requests and says how to carry on,
+and with the `pr-limit` label so closed ones are easy to find. Nothing is
+deleted: the branch and its commits stay, and a maintainer can reopen the pull
+request.
+
+- Whoever can push to the repository is never limited, and neither are bots
+  and AI agents that open pull requests as an app.
+- Drafts count. Pull requests that were open before the cap was set stay open,
+  and count toward it.
+- A pull request a maintainer reopens stays open. One its author reopens is
+  judged again, against all their other open ones.
+- The cap is read from the default branch, so a pull request cannot raise its
+  own. It follows `inherit_from` and the account's shared config like every
+  other setting.
+- Both settings take a whole number. Anything else, `"3"` in quotes included,
+  fails the check with a config error that names the setting.
+- Commenting, labelling and closing need the App's **Pull requests: write**
+  permission.
+- The CLI and the Action cannot count an author's pull requests or close one.
+  They ignore both settings, and before 2.31.0 the CLI warned that it did not
+  know them.
+
 ### Bots, re-runs, and commits checked twice
 
 - Commits by bots (any author whose name ends in `[bot]`: dependabot,

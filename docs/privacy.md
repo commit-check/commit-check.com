@@ -15,7 +15,7 @@ else:
 | Metadata | read | Knowing which repositories it is installed on |
 | Contents | read | Fetching the commits under test and the repository's `cchk.toml` / `commit-check.toml` |
 | Checks | write | Posting the **Commit Check** result on each commit |
-| Pull requests | read | Listing the commits of a pull request |
+| Pull requests | write | Listing the commits of a pull request; adding the AI label (`ai_label`); commenting on, labelling and closing a pull request over its author's cap (`max_open_per_author`) |
 
 On every push and pull request event the App fetches the commits under
 test into a temporary directory. The fetch is shallow and filtered

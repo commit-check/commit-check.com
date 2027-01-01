@@ -532,6 +532,8 @@ Read by `--files`. See [Agent config rules](rules.md#agent-config-rules).
 | `ai_max_changed_lines` | int | 0 (rule off) | The same cap for a pull request with a commit that has an AI trailer, such as `Assisted-by: <tool>`, or an AI author, usually smaller; when both apply, the smaller wins. See [CC505](rules.md#cc505). |
 | `body_ai_attribution` | bool | false | GitHub App only. Check the pull request description against the AI rules (CC013 to CC016), and its AI declaration boxes when `ai_declaration_checkboxes` is set. The Action's `pr-body-ai-attribution` input does the same. See [AI-written pull requests](guides/github-app.md#ai-written-pull-requests). |
 | `ai_label` | bool or str | false | GitHub App only. Label a pull request an AI tool wrote any of: `true` for `ai-assisted`, or the label's name. Labels are only added, never removed. |
+| `max_open_per_author` | int | 0 (no cap) | GitHub App only. How many pull requests one author may have open in the repository at a time; one more is closed with a comment and the `pr-limit` label. Whoever can push to the repository, and bots, are not limited. See [Open pull requests per author](guides/github-app.md#open-pull-requests-per-author). |
+| `max_open_exempt_after_merged` | int | 0 (nobody exempt) | GitHub App only. Authors with at least this many merged pull requests in the repository are not limited by `max_open_per_author`. |
 
 {.fields}
 
