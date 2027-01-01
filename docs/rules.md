@@ -1090,6 +1090,10 @@ and `localhost`, with their subdomains. RFC 2606 and RFC 6761 reserve these
 names, so nobody owns a mailbox there. The address git makes up from a
 machine's name, such as `jane@MacBook.local`, is still accepted.
 
+From 2.31.0 a commit recorded with no email at all, as
+`git commit --author="Jo Doe <>"` leaves it, fails too. Earlier versions
+passed it without looking at the pattern.
+
 **Why is this bad?**
 
 An address with no `@`, or one at a domain nobody can own, breaks the link

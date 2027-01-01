@@ -11,6 +11,7 @@ page that documents it.
 
 | Version | What changed | Documented in |
 |---|---|---|
+| [2.31.0](#v2310) | A commit with no author email fails the email check; `#` lines that git keeps are checked in the `commit-msg` hook; the GitHub App's cap on an author's open pull requests is a known setting | [CC102](rules.md#cc102) · [Open pull requests per author](guides/github-app.md#open-pull-requests-per-author) |
 | [2.30.0](#v2300) | Links to AI sessions can be kept out of commits and pull requests (opt-in); placeholder author emails such as `you@example.com` rejected by default; the JSON carries the whole corrected message; Bitbucket and Azure DevOps merge subjects pass | [CC019](rules.md#cc019) · [CC102](rules.md#cc102) · [Reading the JSON](example.md#reading-the-json) · [CC001](rules.md#cc001) |
 | [2.29.0](#v2290) | One `--rev` range checks every commit of a branch; `--print-config` prints the rules in force; AI tools you name may author commits (opt-in) | [Checking a range of commits](example.md#checking-a-range-of-commits) · [Printing the config in force](configuration.md#printing-the-config-in-force) · [CC017](rules.md#cc017) |
 | [2.28.0](#v2280) | A pull request may change at most so many lines, lock files left out, with a smaller cap for AI-assisted ones (opt-in); release bots' branches pass the branch check | [CC505](rules.md#cc505) · [CC201](rules.md#cc201) |
@@ -52,6 +53,18 @@ page that documents it.
 | [2.6.0](#v260) | `--format json` and the Python API; `--compact`, `--no-banner` | [Command-line recipes](example.md#output-for-scripts-and-ci) |
 | [2.5.0](#v250) | Organization-wide config with `inherit_from` | [Across an organization](guides/organization.md) |
 | [2.0.0](#v200) | Configuration moved from YAML to TOML — breaking | [Migrating from v1](migration.md) |
+
+## v2.31.0 (2027-01-01) { #v2310 }
+
+### Added
+
+* `[pull_request] max_open_per_author` and `max_open_exempt_after_merged`, which the GitHub App reads to cap an author's open pull requests, are no longer reported as unknown settings. ([Open pull requests per author](guides/github-app.md#open-pull-requests-per-author), [#814](https://github.com/commit-check/commit-check/pull/814))
+
+### Fixed
+
+* A commit with an empty author email fails CC102, and one with an empty author name CC101, instead of passing whatever the pattern said. ([CC102](rules.md#cc102), [#807](https://github.com/commit-check/commit-check/pull/807))
+* In the `commit-msg` hook, lines that start with `#` are checked when git keeps them, as it does for `git commit -m`, `-F` and `--amend --no-edit`. ([#808](https://github.com/commit-check/commit-check/pull/808))
+* In a SHA-256 repository, a push of a new branch or tag passes the force-push check without asking git about a commit that does not exist. ([CC301](rules.md#cc301), [#809](https://github.com/commit-check/commit-check/pull/809))
 
 ## v2.30.0 (2026-12-30) { #v2300 }
 
